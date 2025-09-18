@@ -58,40 +58,58 @@ const phoneNumber = ref('')
 const operatorError = ref('')
 const phoneError = ref('')
 
-const validateOperator = () => {
-  if (!selectedOperator.value) {
-    operatorError.value = 'Operatör seçimi gerekli'
-  } else {
-    operatorError.value = ''
+// Generic validation helper
+const validateField = async (fieldName: 'selectedOperator' | 'phoneNumber', value: string) => {
+  try {
+    const { mobileLoginSchema } = await import('@/schemas/auth/loginSchema')
+    
+    // Dinamik field validation
+    await mobileLoginSchema.fields[fieldName].validate(value)
+    
+    // Başarılı - hatayı temizle
+    if (fieldName === 'selectedOperator') operatorError.value = ''
+    if (fieldName === 'phoneNumber') phoneError.value = ''
+    
+  } catch (error: any) {
+    // Hata - ilgili error ref'e ata
+    if (fieldName === 'selectedOperator') operatorError.value = error.message
+    if (fieldName === 'phoneNumber') phoneError.value = error.message
   }
 }
 
-const validatePhoneNumber = () => {
-  // Sadece rakamları al (boşlukları kaldır)
-  const cleanPhone = phoneNumber.value.replace(/\s/g, '')
-  const phoneRegex = /^5[0-9]{9}$/
-  
-  if (!phoneNumber.value) {
-    phoneError.value = 'Telefon numarası gerekli'
-  } else if (cleanPhone.length !== 10) {
-    phoneError.value = 'Telefon numarası 10 hane olmalı (5XXXXXXXXX)'
-  } else if (!phoneRegex.test(cleanPhone)) {
-    phoneError.value = 'Geçerli bir telefon numarası girin (5 ile başlamalı)'
-  } else {
-    phoneError.value = ''
+// Wrapper fonksiyonlar - tek satır
+const validateOperator = () => validateField('selectedOperator', selectedOperator.value)
+const validatePhoneNumber = () => validateField('phoneNumber', phoneNumber.value)
+
+// Tüm formu validate et (submit sırasında kullanılacak)
+const validateForm = async () => {
+  try {
+    const { mobileLoginSchema } = await import('@/schemas/auth/loginSchema')
+    
+    await mobileLoginSchema.validate({
+      selectedOperator: selectedOperator.value,
+      phoneNumber: phoneNumber.value
+    }, { abortEarly: false })
+    
+    return true
+  } catch (error: any) {
+    return false
   }
 }
 
-// Form validity check
+// Form validity check - Yup schema ile
 const isFormValid = computed(() => {
-  const cleanPhone = phoneNumber.value.replace(/\s/g, '')
-  const phoneRegex = /^5[0-9]{9}$/
+  // Basit kontroller - boş alan kontrolü
+  if (!selectedOperator.value || !phoneNumber.value) {
+    return false
+  }
   
-  return selectedOperator.value.length > 0 && 
-         cleanPhone.length === 10 && 
-         phoneRegex.test(cleanPhone) &&
-         !operatorError.value && 
-         !phoneError.value
+  // Hata mesajı varsa form invalid
+  if (operatorError.value || phoneError.value) {
+    return false
+  }
+  
+  return true
 })
 
 // Watch form validity and emit to parent

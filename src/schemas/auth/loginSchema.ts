@@ -5,6 +5,10 @@ export const emailLoginSchema = yup.object({
   email: yup
     .string()
     .email('Geçerli bir e-posta adresi girin')
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      'Lütfen doğru formatta E-posta adresi giriniz.'
+    )
     .required('E-posta adresi gerekli'),
   password: yup
     .string()
@@ -20,8 +24,12 @@ export const mobileLoginSchema = yup.object({
     .required('Operatör seçimi gerekli'),
   phoneNumber: yup
     .string()
-    .matches(/^5[0-9]{9}$/, 'Geçerli bir telefon numarası girin (5XXXXXXXXX)')
     .required('Telefon numarası gerekli')
+    .test('starts-with-5', 'Numara 5 rakamı ile başlamalıdır', (value) => {
+      if (!value) return true // required zaten kontrol ediyor
+      return value.charAt(0) === '5'
+    })
+    .matches(/^5[0-9]{9}$/, 'Telefon numarası 10 haneli olmalıdır (5XXXXXXXXX)')
 })
 
 // Register Schema
@@ -37,6 +45,10 @@ export const registerSchema = yup.object({
   registerEmail: yup
     .string()
     .email('Geçerli bir e-posta adresi girin')
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      'E-posta adresi geçerli bir domain içermelidir (örn: user@example.com)'
+    )
     .required('E-posta adresi gerekli'),
   registerPassword: yup
     .string()
@@ -61,6 +73,10 @@ export const forgotPasswordSchema = yup.object({
   forgotEmail: yup
     .string()
     .email('Geçerli bir e-posta adresi girin')
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      'E-posta adresi geçerli bir domain içermelidir (örn: user@example.com)'
+    )
     .required('E-posta adresi gerekli')
 })
 

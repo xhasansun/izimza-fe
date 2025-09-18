@@ -50,6 +50,7 @@ import { computed, watch, ref } from 'vue'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Checkbox from 'primevue/checkbox'
+import { useFieldValidation } from '@/composables/useFieldValidation'
 
 // Emits
 const emit = defineEmits<{
@@ -57,42 +58,52 @@ const emit = defineEmits<{
   'form-valid': [valid: boolean]
 }>()
 
-// Simple reactive form data - VeeValidate olmadan
+// Form data
 const email = ref('')
 const password = ref('')
 const rememberMe = ref(false)
 
-// Simple validation
+// Validation errors
 const emailError = ref('')
 const passwordError = ref('')
 
-const validateEmail = () => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!email.value) {
-    emailError.value = 'E-posta adresi gerekli'
-  } else if (!emailRegex.test(email.value)) {
-    emailError.value = 'Geçerli bir e-posta adresi girin'
-  } else {
-    emailError.value = ''
+// Field validation composable
+const { validateField } = useFieldValidation()
+
+// Clean validation functions
+const validateEmail = () => validateField('emailLoginSchema', 'email', email.value, emailError)
+const validatePassword = () => validateField('emailLoginSchema', 'password', password.value, passwordError)
+
+// Tüm formu validate et (submit sırasında kullanılacak)
+const validateForm = async () => {
+  try {
+    const { emailLoginSchema } = await import('@/schemas/auth/loginSchema')
+    
+    await emailLoginSchema.validate({
+      email: email.value,
+      password: password.value,
+      rememberMe: rememberMe.value
+    }, { abortEarly: false })
+    
+    return true
+  } catch (error: any) {
+    return false
   }
 }
 
-const validatePassword = () => {
-  if (!password.value) {
-    passwordError.value = 'Şifre gerekli'
-  } else if (password.value.length < 6) {
-    passwordError.value = 'Şifre en az 6 karakter olmalı'
-  } else {
-    passwordError.value = ''
-  }
-}
-
-// Form validity check
+// Form validity check - Yup schema ile
 const isFormValid = computed(() => {
-  return email.value.length > 0 && 
-         password.value.length > 0 && 
-         !emailError.value && 
-         !passwordError.value
+  // Basit kontroller - boş alan kontrolü
+  if (!email.value || !password.value) {
+    return false
+  }
+  
+  // Hata mesajı varsa form invalid
+  if (emailError.value || passwordError.value) {
+    return false
+  }
+  
+  return true
 })
 
 // Watch form validity and emit to parent
