@@ -18,11 +18,28 @@ interface User {
   }
 }
 
+type LoginMode = 'email' | 'mobile' | 'esignature' | 'register' | 'forgot-password'
+
+interface MobileOperator {
+  value: string
+  label: string
+}
+
 // Auth Store - Modern authentication management
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const isAuthenticated = ref(false)
   const loading = ref(false)
+  
+  // Login mode management
+  const loginMode = ref<LoginMode>('email')
+  
+  // Mobile operators
+  const mobileOperators = ref<MobileOperator[]>([
+    { value: 'turkcell', label: 'Turkcell' },
+    { value: 'turktelekom', label: 'Türk Telekom' },
+    { value: 'vodafone', label: 'Vodafone' }
+  ])
 
   // Mock user data
   const mockUser = {
@@ -76,12 +93,25 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  // Login mode actions
+  const setLoginMode = (mode: LoginMode) => {
+    loginMode.value = mode
+  }
+
+  const resetToEmailLogin = () => {
+    loginMode.value = 'email'
+  }
+
   return {
     user,
     isAuthenticated,
     loading,
+    loginMode,
+    mobileOperators,
     login,
     logout,
-    checkAuth
+    checkAuth,
+    setLoginMode,
+    resetToEmailLogin
   }
 })

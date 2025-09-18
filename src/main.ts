@@ -23,6 +23,7 @@ import ToastService from 'primevue/toastservice'
 import Checkbox from 'primevue/checkbox'
 import ProgressSpinner from 'primevue/progressspinner'
 import Dialog from 'primevue/dialog'
+import Dropdown from 'primevue/dropdown'
 
 // PrimeIcons
 import 'primeicons/primeicons.css'
@@ -36,7 +37,7 @@ app.use(PrimeVue, {
     preset: Aura,
     options: {
       prefix: 'p',
-      darkModeSelector: 'system',
+      darkModeSelector: false,
       cssLayer: false
     }
   }
@@ -59,5 +60,6 @@ app.component('Toast', Toast)
 app.component('Checkbox', Checkbox)
 app.component('ProgressSpinner', ProgressSpinner)
 app.component('Dialog', Dialog)
+app.component('Dropdown', Dropdown)
 
 app.mount('#app')
