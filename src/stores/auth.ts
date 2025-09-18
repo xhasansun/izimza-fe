@@ -18,7 +18,7 @@ interface User {
   }
 }
 
-type LoginMode = 'email' | 'mobile' | 'esignature' | 'register' | 'forgot-password'
+export type LoginMode = 'email' | 'mobile' | 'esignature' | 'register' | 'forgot-password'
 
 interface MobileOperator {
   value: string
