@@ -7,12 +7,13 @@
           id="firstName"
           v-model="firstName"
           placeholder="Adınızı girin"
-          :class="{ 'p-invalid': firstNameError && firstNameTouched }"
+          :class="{ 'p-invalid': firstNameError }"
           class="form-input"
           required
-          @blur="firstNameTouched = true"
+          @blur="validateFirstName"
+          @input="validateFirstName"
         />
-        <small v-if="firstNameError && firstNameTouched" class="p-error">{{ firstNameError }}</small>
+        <small v-if="firstNameError" class="p-error">{{ firstNameError }}</small>
       </div>
       
       <div class="form-group">
@@ -21,12 +22,13 @@
           id="lastName"
           v-model="lastName"
           placeholder="Soyadınızı girin"
-          :class="{ 'p-invalid': lastNameError && lastNameTouched }"
+          :class="{ 'p-invalid': lastNameError }"
           class="form-input"
           required
-          @blur="lastNameTouched = true"
+          @blur="validateLastName"
+          @input="validateLastName"
         />
-        <small v-if="lastNameError && lastNameTouched" class="p-error">{{ lastNameError }}</small>
+        <small v-if="lastNameError" class="p-error">{{ lastNameError }}</small>
       </div>
     </div>
 
@@ -37,12 +39,13 @@
         v-model="registerEmail"
         type="email"
         placeholder="ornek@email.com"
-        :class="{ 'p-invalid': registerEmailError && registerEmailTouched }"
+        :class="{ 'p-invalid': registerEmailError }"
         class="form-input"
         required
-        @blur="registerEmailTouched = true"
+        @blur="validateEmail"
+        @input="validateEmail"
       />
-      <small v-if="registerEmailError && registerEmailTouched" class="p-error">{{ registerEmailError }}</small>
+      <small v-if="registerEmailError" class="p-error">{{ registerEmailError }}</small>
     </div>
 
     <div class="form-row">
@@ -52,14 +55,15 @@
           id="registerPassword"
           v-model="registerPassword"
           placeholder="Şifrenizi girin"
-          :class="{ 'p-invalid': registerPasswordError && registerPasswordTouched }"
+          :class="{ 'p-invalid': registerPasswordError }"
           class="form-input"
           :feedback="false"
           toggleMask
           required
-          @blur="registerPasswordTouched = true"
+          @blur="validatePassword"
+          @input="validatePassword"
         />
-        <small v-if="registerPasswordError && registerPasswordTouched" class="p-error">{{ registerPasswordError }}</small>
+        <small v-if="registerPasswordError" class="p-error">{{ registerPasswordError }}</small>
       </div>
 
       <div class="form-group">
@@ -68,60 +72,139 @@
           id="confirmPassword"
           v-model="confirmPassword"
           placeholder="Şifrenizi tekrar girin"
-          :class="{ 'p-invalid': confirmPasswordError && confirmPasswordTouched }"
+          :class="{ 'p-invalid': confirmPasswordError }"
           class="form-input"
           :feedback="false"
           toggleMask
           required
-          @blur="confirmPasswordTouched = true"
+          @blur="validateConfirmPassword"
+          @input="validateConfirmPassword"
         />
-        <small v-if="confirmPasswordError && confirmPasswordTouched" class="p-error">{{ confirmPasswordError }}</small>
+        <small v-if="confirmPasswordError" class="p-error">{{ confirmPasswordError }}</small>
       </div>
     </div>
 
     <div class="form-group">
       <div class="terms-checkbox">
-        <Checkbox v-model="acceptTerms" inputId="terms" binary @change="termsTouched = true" />
+        <Checkbox v-model="acceptTerms" inputId="terms" binary @change="validateTerms" />
         <label for="terms" class="terms-label">
           İzimza Kullanım Şartları'nı kabul ediyorum. Aydınlatma Metni'ni okudum ve anladım.
         </label>
       </div>
-      <small v-if="termsError && termsTouched" class="p-error">{{ termsError }}</small>
+      <small v-if="termsError" class="p-error">{{ termsError }}</small>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, watch, ref } from 'vue'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Checkbox from 'primevue/checkbox'
 
-// Props
-defineProps<{
-  firstNameError: string
-  lastNameError: string
-  registerEmailError: string
-  registerPasswordError: string
-  confirmPasswordError: string
-  termsError: string
+// Emits
+const emit = defineEmits<{
+  'form-valid': [valid: boolean]
 }>()
 
-// Models
-const firstName = defineModel<string>('firstName', { required: true })
-const lastName = defineModel<string>('lastName', { required: true })
-const registerEmail = defineModel<string>('registerEmail', { required: true })
-const registerPassword = defineModel<string>('registerPassword', { required: true })
-const confirmPassword = defineModel<string>('confirmPassword', { required: true })
-const acceptTerms = defineModel<boolean>('acceptTerms', { required: true })
+// Simple reactive form data
+const firstName = ref('')
+const lastName = ref('')
+const registerEmail = ref('')
+const registerPassword = ref('')
+const confirmPassword = ref('')
+const acceptTerms = ref(false)
 
-// Touched states
-const firstNameTouched = ref(false)
-const lastNameTouched = ref(false)
-const registerEmailTouched = ref(false)
-const registerPasswordTouched = ref(false)
-const confirmPasswordTouched = ref(false)
-const termsTouched = ref(false)
+// Simple validation
+const firstNameError = ref('')
+const lastNameError = ref('')
+const registerEmailError = ref('')
+const registerPasswordError = ref('')
+const confirmPasswordError = ref('')
+const termsError = ref('')
+
+// Validation functions
+const validateFirstName = () => {
+  if (!firstName.value.trim()) {
+    firstNameError.value = 'Ad gerekli'
+  } else if (firstName.value.trim().length < 2) {
+    firstNameError.value = 'Ad en az 2 karakter olmalı'
+  } else {
+    firstNameError.value = ''
+  }
+}
+
+const validateLastName = () => {
+  if (!lastName.value.trim()) {
+    lastNameError.value = 'Soyad gerekli'
+  } else if (lastName.value.trim().length < 2) {
+    lastNameError.value = 'Soyad en az 2 karakter olmalı'
+  } else {
+    lastNameError.value = ''
+  }
+}
+
+const validateEmail = () => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!registerEmail.value) {
+    registerEmailError.value = 'E-posta adresi gerekli'
+  } else if (!emailRegex.test(registerEmail.value)) {
+    registerEmailError.value = 'Geçerli bir e-posta adresi girin'
+  } else {
+    registerEmailError.value = ''
+  }
+}
+
+const validatePassword = () => {
+  if (!registerPassword.value) {
+    registerPasswordError.value = 'Şifre gerekli'
+  } else if (registerPassword.value.length < 6) {
+    registerPasswordError.value = 'Şifre en az 6 karakter olmalı'
+  } else {
+    registerPasswordError.value = ''
+  }
+  // Şifre değiştiğinde confirm password'u da kontrol et
+  validateConfirmPassword()
+}
+
+const validateConfirmPassword = () => {
+  if (!confirmPassword.value) {
+    confirmPasswordError.value = 'Şifre doğrulama gerekli'
+  } else if (confirmPassword.value !== registerPassword.value) {
+    confirmPasswordError.value = 'Şifreler eşleşmiyor'
+  } else {
+    confirmPasswordError.value = ''
+  }
+}
+
+const validateTerms = () => {
+  if (!acceptTerms.value) {
+    termsError.value = 'Kullanım şartlarını kabul etmelisiniz'
+  } else {
+    termsError.value = ''
+  }
+}
+
+// Form validity check
+const isFormValid = computed(() => {
+  return firstName.value.trim().length > 0 &&
+         lastName.value.trim().length > 0 &&
+         registerEmail.value.length > 0 &&
+         registerPassword.value.length > 0 &&
+         confirmPassword.value.length > 0 &&
+         acceptTerms.value &&
+         !firstNameError.value &&
+         !lastNameError.value &&
+         !registerEmailError.value &&
+         !registerPasswordError.value &&
+         !confirmPasswordError.value &&
+         !termsError.value
+})
+
+// Watch form validity and emit to parent
+watch(isFormValid, (valid) => {
+  emit('form-valid', valid)
+}, { immediate: true })
 </script>
 
 <style scoped>

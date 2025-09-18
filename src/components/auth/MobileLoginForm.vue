@@ -25,7 +25,7 @@
         placeholder="5XX XXX XXXX"
         :class="{ 'p-invalid': phoneError }"
         class="form-input"
-        maxlength="11"
+        maxlength="10"
         required
         @blur="validatePhoneNumber"
         @input="validatePhoneNumber"
@@ -67,11 +67,16 @@ const validateOperator = () => {
 }
 
 const validatePhoneNumber = () => {
+  // Sadece rakamları al (boşlukları kaldır)
+  const cleanPhone = phoneNumber.value.replace(/\s/g, '')
   const phoneRegex = /^5[0-9]{9}$/
+  
   if (!phoneNumber.value) {
     phoneError.value = 'Telefon numarası gerekli'
-  } else if (!phoneRegex.test(phoneNumber.value.replace(/\s/g, ''))) {
-    phoneError.value = 'Geçerli bir telefon numarası girin (5XXXXXXXXX)'
+  } else if (cleanPhone.length !== 10) {
+    phoneError.value = 'Telefon numarası 10 hane olmalı (5XXXXXXXXX)'
+  } else if (!phoneRegex.test(cleanPhone)) {
+    phoneError.value = 'Geçerli bir telefon numarası girin (5 ile başlamalı)'
   } else {
     phoneError.value = ''
   }
@@ -79,10 +84,12 @@ const validatePhoneNumber = () => {
 
 // Form validity check
 const isFormValid = computed(() => {
+  const cleanPhone = phoneNumber.value.replace(/\s/g, '')
   const phoneRegex = /^5[0-9]{9}$/
+  
   return selectedOperator.value.length > 0 && 
-         phoneNumber.value.length > 0 && 
-         phoneRegex.test(phoneNumber.value.replace(/\s/g, '')) &&
+         cleanPhone.length === 10 && 
+         phoneRegex.test(cleanPhone) &&
          !operatorError.value && 
          !phoneError.value
 })

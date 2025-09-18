@@ -48,11 +48,13 @@
             <!-- Register Form -->
             <RegisterForm
               v-if="authStore.loginMode === 'register'"
+              @form-valid="(valid) => registerFormValid = valid"
             />
 
             <!-- Forgot Password Form -->
             <ForgotPasswordForm
               v-if="authStore.loginMode === 'forgot-password'"
+              @form-valid="(valid) => forgotFormValid = valid"
             />
 
             <Button

@@ -7,30 +7,52 @@
         v-model="forgotEmail"
         type="email"
         placeholder="ornek@email.com"
-        :class="{ 'p-invalid': forgotEmailError && forgotEmailTouched }"
+        :class="{ 'p-invalid': forgotEmailError }"
         class="form-input"
         required
-        @blur="forgotEmailTouched = true"
+        @blur="validateEmail"
+        @input="validateEmail"
       />
-      <small v-if="forgotEmailError && forgotEmailTouched" class="p-error">{{ forgotEmailError }}</small>
+      <small v-if="forgotEmailError" class="p-error">{{ forgotEmailError }}</small>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, watch, ref } from 'vue'
 import InputText from 'primevue/inputtext'
 
-// Props
-defineProps<{
-  forgotEmailError: string
+// Emits
+const emit = defineEmits<{
+  'form-valid': [valid: boolean]
 }>()
 
-// Models
-const forgotEmail = defineModel<string>('forgotEmail', { required: true })
+// Simple reactive form data
+const forgotEmail = ref('')
 
-// Touched state
-const forgotEmailTouched = ref(false)
+// Simple validation
+const forgotEmailError = ref('')
+
+const validateEmail = () => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!forgotEmail.value) {
+    forgotEmailError.value = 'E-posta adresi gerekli'
+  } else if (!emailRegex.test(forgotEmail.value)) {
+    forgotEmailError.value = 'Geçerli bir e-posta adresi girin'
+  } else {
+    forgotEmailError.value = ''
+  }
+}
+
+// Form validity check
+const isFormValid = computed(() => {
+  return forgotEmail.value.length > 0 && !forgotEmailError.value
+})
+
+// Watch form validity and emit to parent
+watch(isFormValid, (valid) => {
+  emit('form-valid', valid)
+}, { immediate: true })
 </script>
 
 <style scoped>
