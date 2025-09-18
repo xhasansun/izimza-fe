@@ -1,0 +1,87 @@
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+
+// Types
+interface User {
+  id: number
+  name: string
+  email: string
+  avatar: string
+  role: string
+  joinDate: string
+  stats: {
+    totalSignatures: number
+    archivedDocuments: number
+    remainingCredits: number
+    storageUsed: number
+    storageLimit: number
+  }
+}
+
+// Auth Store - Modern authentication management
+export const useAuthStore = defineStore('auth', () => {
+  const user = ref<User | null>(null)
+  const isAuthenticated = ref(false)
+  const loading = ref(false)
+
+  // Mock user data
+  const mockUser = {
+    id: 1,
+    name: 'Hasan Demir',
+    email: 'hasan@izimza.com',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+    role: 'Premium User',
+    joinDate: '2024-01-15',
+    stats: {
+      totalSignatures: 156,
+      archivedDocuments: 89,
+      remainingCredits: 450,
+      storageUsed: 2.4,
+      storageLimit: 10
+    }
+  }
+
+  const login = async (email: string, password: string) => {
+    loading.value = true
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      
+      if (email === 'demo@izimza.com' && password === 'demo123') {
+        user.value = mockUser
+        isAuthenticated.value = true
+        localStorage.setItem('izimza_token', 'mock_jwt_token')
+        return { success: true }
+      } else {
+        throw new Error('Geçersiz email veya şifre')
+      }
+    } catch (error) {
+      return { success: false, error: (error as Error).message }
+    } finally {
+      loading.value = false
+    }
+  }
+
+  const logout = () => {
+    user.value = null
+    isAuthenticated.value = false
+    localStorage.removeItem('izimza_token')
+  }
+
+  const checkAuth = () => {
+    const token = localStorage.getItem('izimza_token')
+    if (token) {
+      user.value = mockUser
+      isAuthenticated.value = true
+    }
+  }
+
+  return {
+    user,
+    isAuthenticated,
+    loading,
+    login,
+    logout,
+    checkAuth
+  }
+})
