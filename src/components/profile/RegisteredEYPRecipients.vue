@@ -118,7 +118,6 @@ const addNewEYPRecipient = () => {
   
   .card-header h3 {
     font-size: 1rem;
-    white-space: nowrap;
   }
   
   .add-eyp-recipient-btn {

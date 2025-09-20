@@ -20,9 +20,12 @@
 </template>
 
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
-import QuickSignSection from '@/components/QuickSignSection.vue'
-import RecentSignedDocuments from '@/components/sign/RecentSignedDocuments.vue'
+
+// Lazy load components
+const QuickSignSection = defineAsyncComponent(() => import('@/components/QuickSignSection.vue'))
+const RecentSignedDocuments = defineAsyncComponent(() => import('@/components/sign/RecentSignedDocuments.vue'))
 </script>
 
 <style scoped>

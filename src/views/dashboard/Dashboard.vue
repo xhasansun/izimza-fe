@@ -23,13 +23,16 @@
 </template>
 
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 
-// Components
+// Layout (keep sync - small)
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
-import StatsCards from '@/components/dashboard/StatsCards.vue'
-import QuickSignSection from '@/components/QuickSignSection.vue'
-import RecentDocuments from '@/components/dashboard/RecentDocuments.vue'
+
+// Lazy load heavy components
+const StatsCards = defineAsyncComponent(() => import('@/components/dashboard/StatsCards.vue'))
+const QuickSignSection = defineAsyncComponent(() => import('@/components/QuickSignSection.vue'))
+const RecentDocuments = defineAsyncComponent(() => import('@/components/dashboard/RecentDocuments.vue'))
 
 const authStore = useAuthStore()
 </script>

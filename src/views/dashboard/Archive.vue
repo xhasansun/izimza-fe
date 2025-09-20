@@ -28,12 +28,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, defineAsyncComponent } from 'vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import Button from 'primevue/button'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
-import FilterSection from '@/components/archive/FilterSection.vue'
-import DocumentList from '@/components/archive/DocumentList.vue'
+
+// Lazy load archive components
+const FilterSection = defineAsyncComponent(() => import('@/components/archive/FilterSection.vue'))
+const DocumentList = defineAsyncComponent(() => import('@/components/archive/DocumentList.vue'))
 
 const dashboardStore = useDashboardStore()
 

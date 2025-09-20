@@ -33,18 +33,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watch, computed, defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
 
-// Import profile components
+// Keep ProfileTabs sync (small, needed for navigation)
 import ProfileTabs from '@/components/profile/ProfileTabs.vue'
-import ProfileInfo from '@/components/profile/ProfileInfo.vue'
-import SignatureSettings from '@/components/profile/SignatureSettings.vue'
-import SubscriptionBilling from '@/components/profile/SubscriptionBilling.vue'
-import RegisteredRecipients from '@/components/profile/RegisteredRecipients.vue'
-import RegisteredEYPRecipients from '@/components/profile/RegisteredEYPRecipients.vue'
-import EYPDefinitions from '@/components/profile/EYPDefinitions.vue'
+
+// Lazy load heavy profile components
+const ProfileInfo = defineAsyncComponent(() => import('@/components/profile/ProfileInfo.vue'))
+const SignatureSettings = defineAsyncComponent(() => import('@/components/profile/SignatureSettings.vue'))
+const SubscriptionBilling = defineAsyncComponent(() => import('@/components/profile/SubscriptionBilling.vue'))
+const RegisteredRecipients = defineAsyncComponent(() => import('@/components/profile/RegisteredRecipients.vue'))
+const RegisteredEYPRecipients = defineAsyncComponent(() => import('@/components/profile/RegisteredEYPRecipients.vue'))
+const EYPDefinitions = defineAsyncComponent(() => import('@/components/profile/EYPDefinitions.vue'))
 
 const { t } = useI18n()
 
