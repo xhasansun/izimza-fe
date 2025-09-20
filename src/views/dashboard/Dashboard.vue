@@ -2,15 +2,20 @@
   <DashboardLayout>
     <!-- Welcome Section -->
     <div class="welcome-section">
-      <h1 class="page-title">Merhaba, {{ authStore.user?.name }}</h1>
-      <p class="page-subtitle">Dijital imza süreçlerinizi buradan yönetebilirsiniz</p>
+      <h1 class="page-title">{{ $t('dashboard.welcome.greeting', { name: authStore.user?.name }) }}</h1>
+      <p class="page-subtitle">{{ $t('dashboard.welcome.subtitle') }}</p>
     </div>
     
     <!-- Stats Cards -->
     <StatsCards />
     
     <!-- Quick Sign Section -->
-    <QuickSignSection />
+    <QuickSignSection 
+      :title="$t('dashboard.quickSign.title')"
+      :description="$t('dashboard.quickSign.dragDrop')"
+      :supportedTypes="$t('dashboard.quickSign.supportedFormats')"
+      :maxSize="$t('dashboard.quickSign.maxSize')"
+    />
     
     <!-- Recent Documents -->
     <RecentDocuments />

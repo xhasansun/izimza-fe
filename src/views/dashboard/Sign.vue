@@ -2,12 +2,17 @@
   <DashboardLayout>
     <!-- Page Header -->
     <div class="page-header">
-      <h1 class="page-title">İmzala</h1>
-      <p class="page-subtitle">Dosyalarınızı dijital olarak imzalayın</p>
+      <h1 class="page-title">{{ $t('sign.title') }}</h1>
+      <p class="page-subtitle">{{ $t('sign.subtitle') }}</p>
     </div>
     
     <!-- Quick Sign Section -->
-    <QuickSignSection />
+    <QuickSignSection 
+      :title="$t('dashboard.quickSign.title')"
+      :description="$t('dashboard.quickSign.dragDrop')"
+      :supportedTypes="$t('dashboard.quickSign.supportedFormats')"
+      :maxSize="$t('dashboard.quickSign.maxSize')"
+    />
     
     <!-- Recent Signed Documents Component -->
     <RecentSignedDocuments />

@@ -4,9 +4,9 @@
     <Card class="settings-card">
       <template #header>
         <div class="card-header">
-          <h3>Mobil İmza Bilgileri</h3>
+          <h3>{{ $t('profile.signature.mobileSignatureInfo') }}</h3>
           <Button 
-            label="Düzenle" 
+            :label="$t('profile.info.edit')" 
             icon="pi pi-pencil" 
             outlined
             size="small"
@@ -18,7 +18,7 @@
         <div class="mobile-signature-form">
           <div class="form-grid">
             <div class="form-group">
-              <label>Mobil İmza Numarası</label>
+              <label>{{ $t('profile.signature.mobileSignatureNumber') }}</label>
               <InputText 
                 v-model="mobileSignatureData.phoneNumber" 
                 :disabled="!isMobileEditing"
@@ -28,7 +28,7 @@
             </div>
             
             <div class="form-group">
-              <label>Mobil İmza Operatörü</label>
+              <label>{{ $t('profile.signature.mobileSignatureOperator') }}</label>
               <Dropdown 
                 v-model="mobileSignatureData.operator" 
                 :options="operatorOptions" 
@@ -43,12 +43,12 @@
           
           <div v-if="isMobileEditing" class="form-actions">
             <Button 
-              label="İptal" 
+              :label="$t('profile.info.cancel')" 
               text 
               @click="cancelMobileEdit"
             />
             <Button 
-              label="Kaydet" 
+              :label="$t('profile.info.save')" 
               icon="pi pi-check" 
               class="save-btn"
               @click="saveMobileSignature"
@@ -58,30 +58,12 @@
       </template>
     </Card>
 
-    <!-- PDF Signature Placement Card -->
-    <Card class="settings-card">
-      <template #header>
-        <div class="card-header">
-          <h3>PDF İmza Yerleştirme</h3>
-        </div>
-      </template>
-      <template #content>
-        <div class="pdf-signature-section">
-          <div class="upload-area">
-            <div class="upload-placeholder">
-              <i class="pi pi-upload upload-icon"></i>
-              <p>İmza Yükle veya Çiz</p>
-            </div>
-          </div>
-        </div>
-      </template>
-    </Card>
 
     <!-- Signature Preview Card - Compact -->
     <Card class="settings-card">
       <template #header>
         <div class="card-header">
-          <h3>Varsayılan İmza Yazısı</h3>
+          <h3>{{ $t('profile.signature.defaultSignatureText') }}</h3>
         </div>
       </template>
       <template #content>
@@ -189,6 +171,7 @@ const saveMobileSignature = () => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Settings Cards */
@@ -241,9 +224,34 @@ const saveMobileSignature = () => {
 }
 
 .form-input:disabled {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-  color: #64748b;
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* Ensure consistent disabled styling for both InputText and Dropdown */
+.form-input:disabled,
+.form-input[disabled] {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+/* Specific styling for disabled Dropdown */
+:deep(.p-dropdown:disabled) {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+:deep(.p-dropdown:disabled .p-dropdown-label) {
+  color: #64748b !important;
+}
+
+:deep(.p-dropdown:disabled .p-dropdown-trigger) {
+  color: #64748b !important;
 }
 
 .form-actions {

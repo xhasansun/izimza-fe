@@ -47,9 +47,9 @@ export const useAuthStore = defineStore('auth', () => {
   // Mock user data
   const mockUser = {
     id: 1,
-    name: 'Hasan Demir',
+    name: 'Hasan Sun',
     email: 'hasan@izimza.com',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+    avatar: 'https://png.pngtree.com/png-clipart/20230927/original/pngtree-man-avatar-image-for-profile-png-image_13001877.png',
     role: 'Premium User',
     joinDate: '2024-01-15',
     lastLogin: '2024-01-20',

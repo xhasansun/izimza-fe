@@ -4,8 +4,8 @@
       <div class="page-header">
         <div class="header-content">
           <div class="header-text">
-            <h1>Profil</h1>
-            <p>Hesap bilgilerinizi ve uygulama ayarlarınızı yönetin</p>
+            <h1>{{ $t('profile.title') }}</h1>
+            <p>{{ $t('profile.subtitle') }}</p>
           </div>
         </div>
       </div>
@@ -33,7 +33,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
 
 // Import profile components
@@ -45,19 +46,21 @@ import RegisteredRecipients from '@/components/profile/RegisteredRecipients.vue'
 import RegisteredEYPRecipients from '@/components/profile/RegisteredEYPRecipients.vue'
 import EYPDefinitions from '@/components/profile/EYPDefinitions.vue'
 
+const { t } = useI18n()
+
 // Tab management with localStorage persistence
 const STORAGE_KEY = 'izimza_profile_active_tab'
 
 const activeTab = ref('profile')
 
-const tabs = [
-  { id: 'profile', label: 'Profil', icon: 'pi pi-user' },
-  { id: 'signature', label: 'İmza Ayarları', icon: 'pi pi-pen-to-square' },
-  { id: 'billing', label: 'Abonelik & Fatura', icon: 'pi pi-credit-card' },
-  { id: 'recipients', label: 'Kayıtlı Alıcılar', icon: 'pi pi-users' },
-  { id: 'eyp-recipients', label: 'Kayıtlı EYP Alıcıları', icon: 'pi pi-user-plus' },
-  { id: 'eyp-definitions', label: 'EYP Tanımlamaları', icon: 'pi pi-cog' }
-]
+const tabs = computed(() => [
+  { id: 'profile', label: t('profile.tabs.profile'), icon: 'pi pi-user' },
+  { id: 'signature', label: t('profile.tabs.signature'), icon: 'pi pi-pen-to-square' },
+  { id: 'billing', label: t('profile.tabs.billing'), icon: 'pi pi-credit-card' },
+  { id: 'recipients', label: t('profile.tabs.recipients'), icon: 'pi pi-users' },
+  { id: 'eyp-recipients', label: t('profile.tabs.eypRecipients'), icon: 'pi pi-user-plus' },
+  { id: 'eyp-definitions', label: t('profile.tabs.eypDefinitions'), icon: 'pi pi-cog' }
+])
 
 // Methods
 const handleTabChange = (tabId: string) => {
@@ -67,7 +70,7 @@ const handleTabChange = (tabId: string) => {
 // Load saved tab from localStorage on mount
 onMounted(() => {
   const savedTab = localStorage.getItem(STORAGE_KEY)
-  if (savedTab && tabs.some(tab => tab.id === savedTab)) {
+  if (savedTab && tabs.value.some((tab: any) => tab.id === savedTab)) {
     activeTab.value = savedTab
   }
 })
@@ -82,6 +85,7 @@ watch(activeTab, (newTab) => {
 .profile-page {
   max-width: 1200px;
   margin: 0 auto;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 .page-header {

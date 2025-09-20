@@ -2,18 +2,20 @@
   <DashboardLayout>
     <!-- Page Header -->
     <div class="page-header">
-      <h1 class="page-title">Zaman Damgala</h1>
-      <p class="page-subtitle">Dosyalarınıza güvenli zaman damgası ekleyin</p>
+      <h1 class="page-title">{{ $t('timestamp.title') }}</h1>
+      <p class="page-subtitle">{{ $t('timestamp.subtitle') }}</p>
     </div>
     
     <!-- Timestamp Section -->
     <QuickSignSection 
-      title="Zaman Damgası Ekle"
+      :title="$t('timestamp.addTimestamp')"
       icon-class="pi pi-clock"
-      description="Zaman damgası eklemek istediğiniz dosyaları yükleyin"
+      :description="$t('timestamp.description')"
+      :supportedTypes="$t('dashboard.quickSign.supportedFormats')"
+      :maxSize="$t('dashboard.quickSign.maxSize')"
       :show-info-section="true"
-      info-title="Zaman Damgası Nedir?"
-      info-description="Zaman damgası, bir belgenin belirli bir zamanda var olduğunu kanıtlayan güvenli bir işarettir. Bu işlem sayesinde belgenizin o tarihte mevcut olduğunu yasal olarak ispatlayabilirsiniz."
+      :info-title="$t('timestamp.whatIsTimestamp')"
+      :info-description="$t('timestamp.timestampInfo')"
     />
   </DashboardLayout>
 </template>

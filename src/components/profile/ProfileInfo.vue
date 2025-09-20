@@ -26,7 +26,7 @@
               <h2>{{ userInfo.name }}</h2>
               <span class="user-email">{{ userInfo.email }}</span>
               <Button 
-                label="Düzenle" 
+                :label="$t('profile.info.edit')" 
                 icon="pi pi-pencil" 
                 class="edit-profile-btn"
                 outlined
@@ -45,14 +45,14 @@
       <Card class="info-card">
         <template #header>
           <div class="card-header">
-            <h3>Kişisel Bilgiler</h3>
+            <h3>{{ $t('profile.info.personalInfo') }}</h3>
           </div>
         </template>
         <template #content>
           <div class="info-form">
             <div class="form-grid">
               <div class="form-group">
-                <label>Ad</label>
+                <label>{{ $t('profile.info.firstName') }}</label>
                 <InputText 
                   v-model="formData.firstName" 
                   :disabled="!isEditing"
@@ -61,7 +61,7 @@
               </div>
               
               <div class="form-group">
-                <label>Soyad</label>
+                <label>{{ $t('profile.info.lastName') }}</label>
                 <InputText 
                   v-model="formData.lastName" 
                   :disabled="!isEditing"
@@ -70,7 +70,7 @@
               </div>
               
               <div class="form-group">
-                <label>Telefon Numarası</label>
+                <label>{{ $t('profile.info.phone') }}</label>
                 <InputText 
                   v-model="formData.phone" 
                   :disabled="!isEditing"
@@ -86,18 +86,18 @@
       <Card class="info-card">
         <template #header>
           <div class="card-header">
-            <h3>Güvenlik</h3>
+            <h3>{{ $t('profile.info.security') }}</h3>
           </div>
         </template>
         <template #content>
           <div class="security-section">
             <div class="security-item">
               <div class="security-info">
-                <h4>Şifreyi Değiştir</h4>
-                <p>Son değiştirilme: 15 Ocak 2024</p>
+                <h4>{{ $t('profile.info.changePassword') }}</h4>
+                <p>{{ $t('profile.info.lastChanged') }}: 15 Ocak 2024</p>
               </div>
               <Button 
-                label="Değiştir" 
+                :label="$t('profile.info.change')" 
                 icon="pi pi-key" 
                 outlined
                 size="small"
@@ -138,7 +138,7 @@ import InputText from 'primevue/inputtext'
 const userInfo = ref({
   name: 'Hasan Sun',
   email: 'xhasansun@gmail.com',
-  avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'
+  avatar: 'https://png.pngtree.com/png-clipart/20230927/original/pngtree-man-avatar-image-for-profile-png-image_13001877.png'
 })
 
 const isEditing = ref(false)
@@ -182,6 +182,7 @@ const changePassword = () => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Profile Header Card */

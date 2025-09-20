@@ -2,9 +2,9 @@
   <Card class="recent-documents">
     <template #header>
       <div class="section-header">
-        <h2>Son Arşivlenen Belgeler</h2>
+        <h2>{{ $t('dashboard.recentDocs.title') }}</h2>
         <Button 
-          label="Tümünü Gör" 
+          :label="$t('dashboard.recentDocs.viewAll')" 
           text 
           class="view-all-btn"
           @click="$router.push('/archive')"
@@ -17,7 +17,7 @@
         <div class="empty-icon">
           <i class="pi pi-file"></i>
         </div>
-        <p class="empty-text">Henüz işlem yapılmış bir dokümanınız yok.</p>
+        <p class="empty-text">{{ $t('dashboard.recentDocs.noDocuments') }}</p>
       </div>
       
       <div v-else class="documents-list">
@@ -53,7 +53,7 @@
                 size="small"
                 class="action-btn"
                 @click="viewDocument(document)"
-                v-tooltip="'Görüntüle'"
+                v-tooltip="$t('dashboard.recentDocs.view')"
               />
               <Button
                 icon="pi pi-download"
@@ -61,7 +61,7 @@
                 size="small"
                 class="action-btn"
                 @click="downloadDocument(document)"
-                v-tooltip="'İndir'"
+                v-tooltip="$t('dashboard.recentDocs.download')"
               />
               <Button
                 icon="pi pi-ellipsis-v"
@@ -69,7 +69,7 @@
                 size="small"
                 class="action-btn"
                 @click="showDocumentMenu(document)"
-                v-tooltip.left="'Daha Fazla'"
+                v-tooltip.left="$t('dashboard.recentDocs.more')"
               />
             </div>
           </div>
@@ -82,6 +82,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
+import { useI18n } from 'vue-i18n'
 import { useDashboardStore } from '@/stores/dashboard'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
@@ -89,6 +90,7 @@ import Badge from 'primevue/badge'
 
 const router = useRouter()
 const toast = useToast()
+const { t } = useI18n()
 const dashboardStore = useDashboardStore()
 
 // Helper methods
@@ -105,9 +107,9 @@ const getDocumentIcon = (type: string): string => {
 
 const getStatusLabel = (status: string): string => {
   switch (status) {
-    case 'signed': return 'İmzalandı'
-    case 'pending': return 'Bekliyor'
-    case 'archived': return 'Arşivlendi'
+    case 'signed': return t('dashboard.recentDocs.signed')
+    case 'pending': return t('dashboard.recentDocs.pending')
+    case 'archived': return t('dashboard.recentDocs.archived')
     default: return status
   }
 }
@@ -127,9 +129,9 @@ const formatDate = (dateString: string): string => {
   const diffTime = Math.abs(now.getTime() - date.getTime())
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
   
-  if (diffDays === 1) return 'Bugün'
-  if (diffDays === 2) return 'Dün'
-  if (diffDays <= 7) return `${diffDays} gün önce`
+  if (diffDays === 1) return t('dashboard.recentDocs.today')
+  if (diffDays === 2) return t('dashboard.recentDocs.yesterday')
+  if (diffDays <= 7) return t('dashboard.recentDocs.daysAgo', { days: diffDays })
   
   return date.toLocaleDateString('tr-TR', {
     day: 'numeric',
@@ -142,8 +144,8 @@ const formatDate = (dateString: string): string => {
 const viewDocument = (document: any) => {
   toast.add({
     severity: 'info',
-    summary: 'Doküman Görüntüleniyor',
-    detail: `${document.name} açılıyor...`,
+    summary: t('dashboard.recentDocs.viewingDocument'),
+    detail: t('dashboard.recentDocs.openingDocument', { name: document.name }),
     life: 3000
   })
 }
@@ -151,8 +153,8 @@ const viewDocument = (document: any) => {
 const downloadDocument = (document: any) => {
   toast.add({
     severity: 'success',
-    summary: 'İndirme Başlatıldı',
-    detail: `${document.name} indiriliyor...`,
+    summary: t('dashboard.recentDocs.downloadStarted'),
+    detail: t('dashboard.recentDocs.downloadingDocument', { name: document.name }),
     life: 3000
   })
 }
@@ -160,8 +162,8 @@ const downloadDocument = (document: any) => {
 const showDocumentMenu = (document: any) => {
   toast.add({
     severity: 'info',
-    summary: 'Doküman Menüsü',
-    detail: `${document.name} için işlemler`,
+    summary: t('dashboard.recentDocs.documentMenu'),
+    detail: t('dashboard.recentDocs.actionsFor', { name: document.name }),
     life: 3000
   })
 }

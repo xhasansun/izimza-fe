@@ -73,6 +73,7 @@ onMounted(() => {
   display: flex;
   min-height: 100vh;
   background: #f8fafc;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 .main-content {
@@ -93,11 +94,14 @@ onMounted(() => {
   flex: 1;
   margin-top: 70px;
   overflow-y: auto;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 .content-container {
   padding: 2rem;
   width: 100%;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  box-sizing: border-box; /* Include padding in width calculation */
 }
 
 .sidebar-overlay {

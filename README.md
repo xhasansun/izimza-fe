@@ -1,45 +1,102 @@
-# izimza
+# 🖋️ İzİmza - Digital Signature Platform
 
-This template should help get you started developing with Vue 3 in Vite.
+Modern Vue 3 based digital signature and document management platform. Features secure authentication, responsive dashboard, and comprehensive profile management.
 
-## Recommended IDE Setup
+## ✨ Features
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- 🔐 **Multi Authentication**: Email, mobile signature, e-signature options
+- 📊 **Dashboard**: Statistics, quick signing, recent documents
+- 👤 **Profile Management**: 6-tab modern profile system
+- 🌍 **Bilingual**: Turkish/English support
+- 📱 **Responsive**: Perfect display on all devices
+- 🧪 **Test Coverage**: Comprehensive tests with Vitest
 
-## Type Support for `.vue` Imports in TS
+## 🛠️ Tech Stack
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- **Vue 3** (Composition API) + **TypeScript**
+- **PrimeVue 4.3.9** (Aura Theme)
+- **Pinia** (State Management)
+- **Vue Router 4** + **Vue i18n 9**
+- **Vite** + **Vitest** (Testing)
+- **Yup + Vee-Validate** (Form Validation)
 
-## Customize configuration
+## 🚀 Installation & Setup
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+# Install dependencies
 npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# Start development server
 npm run dev
-```
 
-### Type-Check, Compile and Minify for Production
+# Run tests
+npm run test:unit
 
-```sh
+# Production build
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## 🔐 Authentication
 
-```sh
+Three different login methods:
+
+1. **Email Login**: Classic email/password combination
+2. **Mobile Signature**: Secure login via mobile operator
+3. **E-Signature**: Certificate-based login
+
+## 📊 Dashboard
+
+- **Statistics Cards**: Total signatures, documents, credits, storage
+- **Quick Signing**: Drag & drop file upload
+- **Recent Documents**: List with filtering and pagination
+
+## 👤 Profile System
+
+6-tab modern profile management:
+- Profile Information
+- Signature Settings
+- Registered Recipients
+- Registered EYP Recipients
+- Subscription & Billing
+- EYP Definitions
+
+## 🧪 Testing
+
+Comprehensive test coverage with 18 test cases:
+
+```bash
+# Run all tests
 npm run test:unit
+
+# Run component tests only
+npx vitest run src/__tests__/components/
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## 📁 Project Structure
 
-```sh
-npm run lint
 ```
+src/
+├── components/     # Vue components
+│   ├── auth/      # Authentication components
+│   ├── dashboard/ # Dashboard components
+│   ├── archive/   # Archive components
+│   └── profile/   # Profile components
+├── views/         # Page components
+├── stores/        # Pinia state management
+├── composables/   # Reusable logic (5 composables)
+├── schemas/       # Validation schemas (Yup)
+├── locales/       # i18n language files (TR/EN)
+├── layouts/       # Layout components
+├── __tests__/     # Test files
+│   ├── components/ # Component tests
+│   └── test-utils.ts # Test utility functions
+└── router/        # Vue Router configuration
+```
+
+## 🌟 Demo
+
+Run the project locally and explore these features:
+- Modern glassmorphism design
+- Smooth animations and transitions
+- Responsive mobile-first approach
+- Accessibility compliant UI/UX

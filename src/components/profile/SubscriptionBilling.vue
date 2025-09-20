@@ -4,9 +4,9 @@
     <Card class="usage-card">
       <template #header>
         <div class="card-header">
-          <h3>Kullanım Detayları</h3>
+          <h3>{{ $t('profile.billing.usageDetails') }}</h3>
           <Button 
-            label="Detayları Görüntüle" 
+            :label="$t('profile.billing.viewDetails')" 
             icon="pi pi-external-link" 
             outlined
             size="small"
@@ -23,7 +23,7 @@
               </div>
               <div class="stat-info">
                 <span class="stat-number">{{ usageData.archivedDocuments }}</span>
-                <span class="stat-label">Arşivlenen Dokümanlar</span>
+                <span class="stat-label">{{ $t('profile.billing.archivedDocuments') }}</span>
               </div>
             </div>
             
@@ -33,7 +33,7 @@
               </div>
               <div class="stat-info">
                 <span class="stat-number">{{ usageData.signedDocuments }}</span>
-                <span class="stat-label">İmzalanan Dokümanlar</span>
+                <span class="stat-label">{{ $t('profile.billing.signedDocuments') }}</span>
               </div>
             </div>
             
@@ -43,7 +43,7 @@
               </div>
               <div class="stat-info">
                 <span class="stat-number">{{ usageData.remainingCredits }}</span>
-                <span class="stat-label">Kalan Kontör</span>
+                <span class="stat-label">{{ $t('profile.billing.remainingCredits') }}</span>
               </div>
             </div>
           </div>
@@ -51,9 +51,9 @@
           <!-- Storage Usage -->
           <div class="storage-section">
             <div class="storage-header">
-              <h4>Arşiv Alanı</h4>
+              <h4>{{ $t('profile.billing.storageArea') }}</h4>
               <span class="storage-text">
-                Kullanılan Arşiv Alanı {{ usageData.storageUsed }} Mb / {{ usageData.storageTotal }} Mb
+                {{ $t('profile.billing.usedStorageArea') }} {{ usageData.storageUsed }} Mb / {{ usageData.storageTotal }} Mb
               </span>
             </div>
             <div class="storage-bar">
@@ -71,9 +71,9 @@
     <Card class="billing-card">
       <template #header>
         <div class="card-header">
-          <h3>Fatura Bilgileri</h3>
+          <h3>{{ $t('profile.billing.billingInfo') }}</h3>
           <Button 
-            label="Düzenle" 
+            :label="$t('profile.info.edit')" 
             icon="pi pi-pencil" 
             outlined
             size="small"
@@ -86,7 +86,7 @@
           <div class="billing-warning">
             <div class="warning-content">
               <i class="pi pi-exclamation-triangle warning-icon"></i>
-              <span>Fatura bilgisi bulunamadı. Lütfen fatura bilgilerinizi ekleyin.</span>
+              <span>{{ $t('profile.billing.noBillingInfo') }}</span>
             </div>
           </div>
         </div>
@@ -129,6 +129,7 @@ const editBilling = () => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Cards */
@@ -301,9 +302,10 @@ const editBilling = () => {
 
 .billing-warning {
   padding: 1rem;
-  background: #fef3c7;
-  border: 1px solid #f59e0b;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 .warning-content {
@@ -313,12 +315,12 @@ const editBilling = () => {
 }
 
 .warning-icon {
-  color: #d97706;
+  color: #64748b;
   font-size: 1.125rem;
 }
 
 .warning-content span {
-  color: #92400e;
+  color: #475569;
   font-size: 0.875rem;
   font-weight: 500;
 }

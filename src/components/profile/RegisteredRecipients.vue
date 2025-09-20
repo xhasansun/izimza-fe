@@ -4,9 +4,9 @@
     <Card class="recipients-card" v-if="recipients.length > 0">
       <template #header>
         <div class="card-header">
-          <h3>Kayıtlı Alıcılar</h3>
+          <h3>{{ $t('profile.recipients.title') }}</h3>
           <Button 
-            label="Yeni Alıcı" 
+            :label="$t('profile.recipients.addRecipient')" 
             icon="pi pi-plus" 
             class="add-recipient-btn"
             outlined
@@ -58,9 +58,9 @@
     <Card class="empty-state-card" v-else>
       <template #header>
         <div class="card-header">
-          <h3>Kayıtlı Alıcılar</h3>
+          <h3>{{ $t('profile.recipients.title') }}</h3>
           <Button 
-            label="Yeni Alıcı" 
+            :label="$t('profile.recipients.addRecipient')" 
             icon="pi pi-plus" 
             class="add-recipient-btn"
             outlined
@@ -72,8 +72,8 @@
       <template #content>
         <div class="empty-state">
           <i class="pi pi-users empty-icon"></i>
-          <h3>Henüz kayıtlı alıcınız yok</h3>
-          <p>Kayıtlı alıcı oluşturmak için 'Yeni Alıcı' butonuna tıklayın.</p>
+          <h3>{{ $t('profile.recipients.noRecipients') }}</h3>
+          <p>{{ $t('profile.recipients.addFirstRecipient') }}</p>
         </div>
       </template>
     </Card>
@@ -129,6 +129,7 @@ const duplicateRecipient = (id: number) => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Card Header */
@@ -177,7 +178,7 @@ const duplicateRecipient = (id: number) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   transition: all 0.2s ease;

@@ -42,7 +42,7 @@
       
       <!-- Selected Files List -->
       <div v-if="selectedFiles.length > 0" class="selected-files">
-        <h3>Seçilen Dosyalar</h3>
+        <h3>{{ $t('dashboard.quickSign.selectedFiles') }}</h3>
         <div class="files-list">
           <div 
             v-for="(file, index) in selectedFiles" 
@@ -69,14 +69,14 @@
         
         <div class="action-buttons">
           <Button
-            label="İmzala"
+            :label="$t('dashboard.quickSign.signNow')"
             icon="pi pi-check"
             class="sign-button"
             :loading="isProcessing"
             @click="processSignature"
           />
           <Button
-            label="Temizle"
+            :label="$t('dashboard.quickSign.clear')"
             icon="pi pi-trash"
             outlined
             severity="secondary"
@@ -112,11 +112,11 @@ const props = withDefaults(defineProps<{
   infoTitle?: string
   infoDescription?: string
 }>(), {
-  title: 'Hemen İmzala',
+  title: 'Quick Sign',
   iconClass: 'pi pi-plus',
-  description: 'Dosyalarınızı yüklemek için buraya tıklayın ya da sürükleyip bırakın...',
-  supportedTypes: 'PDF, DOC, DOCX dosyaları desteklenir',
-  maxSize: 'Maksimum 10 MB',
+  description: 'Click here or drag and drop your files...',
+  supportedTypes: 'PDF, DOC, DOCX files supported',
+  maxSize: 'Maximum 10 MB',
   showInfoSection: false,
   infoTitle: '',
   infoDescription: ''

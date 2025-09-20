@@ -14,7 +14,7 @@
         </div>
         <div class="card-body">
           <h3 class="stat-number">{{ dashboardStore.stats.totalSignatures }}</h3>
-          <p class="stat-title">Toplam İmzalama</p>
+          <p class="stat-title">{{ $t('dashboard.stats.totalSignatures') }}</p>
         </div>
       </div>
 
@@ -31,7 +31,7 @@
         </div>
         <div class="card-body">
           <h3 class="stat-number">{{ dashboardStore.stats.archivedDocuments }}</h3>
-          <p class="stat-title">Arşivlenen Doküman</p>
+          <p class="stat-title">{{ $t('dashboard.stats.archivedDocuments') }}</p>
         </div>
       </div>
 
@@ -42,12 +42,12 @@
             <i class="pi pi-wallet"></i>
           </div>
           <div class="status-badge active">
-            <span>Aktif</span>
+            <span>{{ $t('dashboard.stats.active') }}</span>
           </div>
         </div>
         <div class="card-body">
           <h3 class="stat-number">{{ dashboardStore.stats.remainingCredits }}</h3>
-          <p class="stat-title">Kalan Kontör</p>
+          <p class="stat-title">{{ $t('dashboard.stats.remainingCredits') }}</p>
         </div>
       </div>
 
@@ -63,7 +63,7 @@
         </div>
         <div class="card-body">
           <h3 class="stat-number">{{ dashboardStore.stats.storageUsed }}.0 GB</h3>
-          <p class="stat-title">Kullanılan Alan</p>
+          <p class="stat-title">{{ $t('dashboard.stats.usedStorage') }}</p>
           <div class="progress-wrapper">
             <div class="progress-bar">
               <div 

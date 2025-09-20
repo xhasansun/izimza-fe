@@ -7,7 +7,7 @@
             <InputIcon class="pi pi-search" />
             <InputText 
               v-model="searchQuery" 
-              placeholder="Ara..." 
+              :placeholder="$t('archive.search')" 
               class="search-input"
               @focus="isSearchFocused = true"
               @blur="isSearchFocused = false"
@@ -17,14 +17,14 @@
         <div class="header-actions">
           <Button 
             icon="pi pi-filter" 
-            :label="!isMobile ? 'Filtrele' : ''"
+            :label="!isMobile ? $t('archive.filter') : ''"
             text 
             class="filter-btn"
             @click="$emit('toggle-filters')"
           />
           <Button 
             icon="pi pi-download" 
-            :label="!isMobile ? 'Dışa Aktar' : ''"
+            :label="!isMobile ? $t('archive.export') : ''"
             class="export-btn"
           />
           <div class="view-toggle">
@@ -47,12 +47,11 @@
       <!-- Documents Table -->
       <div v-if="viewMode === 'list'" class="documents-table">
         <div class="table-header">
-          <div class="header-cell">Döküman</div>
-          <div class="header-cell">Tür</div>
-          <div class="header-cell">Boyut</div>
-          <div class="header-cell">Tarih</div>
-          <div class="header-cell">Durum</div>
-          <div class="header-cell">İşlemler</div>
+          <div class="header-cell">{{ $t('archive.table.document') }}</div>
+          <div class="header-cell">{{ $t('archive.table.status') }}</div>
+          <div class="header-cell">{{ $t('archive.table.date') }}</div>
+          <div class="header-cell">{{ $t('archive.table.size') }}</div>
+          <div class="header-cell">{{ $t('archive.table.actions') }}</div>
         </div>
         
         <div v-for="doc in filteredDocuments" :key="doc.id" class="table-row">
@@ -107,8 +106,8 @@
       <!-- Empty State -->
       <div v-if="allFilteredDocuments.length === 0" class="empty-state">
         <i class="pi pi-inbox empty-icon"></i>
-        <h3>Döküman bulunamadı</h3>
-        <p>Arama kriterlerinizi değiştirerek tekrar deneyin.</p>
+        <h3>{{ $t('archive.noDocuments') }}</h3>
+        <p>{{ $t('archive.noResults') }}</p>
       </div>
 
       <!-- Pagination -->
@@ -129,6 +128,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
@@ -158,6 +158,8 @@ const emit = defineEmits<{
   'search-changed': [query: string]
   'toggle-filters': []
 }>()
+
+const { t } = useI18n()
 
 // Local state
 const viewMode = ref<'list' | 'grid'>('list')
@@ -222,10 +224,10 @@ const getDocIcon = (type: string) => {
 
 const getStatusLabel = (status: string) => {
   const statusMap: Record<string, string> = {
-    'signed': 'İmzalandı',
-    'pending': 'Beklemede',
-    'rejected': 'Reddedildi',
-    'archived': 'Arşivlendi'
+    'signed': t('archive.statuses.signed'),
+    'pending': t('archive.statuses.pending'),
+    'expired': t('archive.statuses.expired'),
+    'archived': t('archive.statuses.archived')
   }
   return statusMap[status] || status
 }

@@ -44,7 +44,7 @@
           />
           <div class="user-info">
             <span class="user-name">{{ authStore.user?.name }}</span>
-            <span class="user-role">{{ authStore.user?.role }}</span>
+            <span class="user-role">{{ getUserRole() }}</span>
           </div>
           <i class="pi pi-chevron-down dropdown-icon"></i>
         </div>
@@ -53,12 +53,12 @@
         <div v-if="showUserMenu" class="user-menu-dropdown">
           <div class="menu-item" @click="goToProfile">
             <i class="pi pi-user"></i>
-            <span>Profil</span>
+            <span>{{ $t('header.profile') }}</span>
           </div>
           <div class="menu-divider"></div>
           <div class="menu-item logout" @click="handleLogout">
             <i class="pi pi-sign-out"></i>
-            <span>Çıkış Yap</span>
+            <span>{{ $t('header.logout') }}</span>
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ defineEmits<{
 
 const router = useRouter()
 const authStore = useAuthStore()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 // Reactive state
 const showNotifications = ref(false)
@@ -100,7 +100,20 @@ const showUserMenu = ref(false)
 // Language state
 const currentLanguage = computed(() => locale.value)
 
-// Computed - removed pageTitle as it's no longer needed
+// Computed
+const getUserRole = () => {
+  const role = authStore.user?.role
+  if (!role) return ''
+  
+  // Map role to translation key
+  const roleMap: Record<string, string> = {
+    'Premium User': t('header.roles.premiumUser'),
+    'Admin': t('header.roles.admin'),
+    'User': t('header.roles.user')
+  }
+  
+  return roleMap[role] || role
+}
 
 // Methods
 const goToProfile = () => {
@@ -183,7 +196,7 @@ if (typeof window !== 'undefined') {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: .1rem;
   position: relative;
 }
 
@@ -207,7 +220,7 @@ if (typeof window !== 'undefined') {
 .language-btn {
   font-size: 0.875rem;
   font-weight: 500;
-  min-width: 70px;
+  min-width: 65px;
 }
 
 .user-profile {

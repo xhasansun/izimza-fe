@@ -6,34 +6,34 @@
           <!-- Filter Inputs -->
           <div class="filter-inputs">
             <div class="filter-group">
-              <label>Durum</label>
+              <label>{{ $t('archive.filters.status') }}</label>
               <Dropdown 
                 v-model="selectedStatus" 
                 :options="statusOptions" 
                 optionLabel="label" 
                 optionValue="value"
-                placeholder="Tüm Durumlar"
+                :placeholder="$t('archive.filters.allStatuses')"
                 class="filter-dropdown"
               />
             </div>
             <div class="filter-group">
-              <label>Dosya Türü</label>
+              <label>{{ $t('archive.filters.fileType') }}</label>
               <Dropdown 
                 v-model="selectedType" 
                 :options="typeOptions" 
                 optionLabel="label" 
                 optionValue="value"
-                placeholder="Tüm Türler"
+                :placeholder="$t('archive.filters.allTypes')"
                 class="filter-dropdown"
               />
             </div>
             <div class="filter-group">
-              <label>Tarih Aralığı</label>
+              <label>{{ $t('archive.filters.dateRange') }}</label>
               <Calendar 
                 v-model="dateRange" 
                 selectionMode="range" 
                 :manualInput="false"
-                placeholder="Tarih seçin"
+                :placeholder="$t('archive.filters.selectDate')"
                 class="filter-calendar"
               />
             </div>
@@ -41,7 +41,7 @@
           
           <!-- Active Filters Display -->
           <div class="active-filters" v-if="hasActiveFilters">
-            <span class="filters-label">Aktif Filtreler:</span>
+            <span class="filters-label">{{ $t('archive.filters.activeFilters') }}:</span>
             <div class="filter-chips">
               <div v-if="selectedStatus" class="filter-chip">
                 <span>{{ getStatusLabel(selectedStatus) }}</span>
@@ -56,7 +56,7 @@
                 <i class="pi pi-times" @click="dateRange = null"></i>
               </div>
               <Button 
-                label="Tümünü Temizle" 
+                :label="$t('archive.filters.clearAll')" 
                 text 
                 size="small" 
                 class="clear-all-btn"
@@ -72,6 +72,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Card from 'primevue/card'
 import Dropdown from 'primevue/dropdown'
 import Calendar from 'primevue/calendar'
@@ -91,26 +92,28 @@ const emit = defineEmits<{
   }]
 }>()
 
+const { t } = useI18n()
+
 // Filter state
 const selectedStatus = ref('')
 const selectedType = ref('')
 const dateRange = ref<Date[] | null>(null)
 
 // Filter options
-const statusOptions = [
-  { label: 'İmzalandı', value: 'signed' },
-  { label: 'Beklemede', value: 'pending' },
-  { label: 'Reddedildi', value: 'rejected' },
-  { label: 'Arşivlendi', value: 'archived' }
-]
+const statusOptions = computed(() => [
+  { label: t('archive.statuses.signed'), value: 'signed' },
+  { label: t('archive.statuses.pending'), value: 'pending' },
+  { label: t('archive.statuses.expired'), value: 'expired' },
+  { label: t('archive.statuses.archived'), value: 'archived' }
+])
 
-const typeOptions = [
-  { label: 'PDF', value: 'PDF' },
-  { label: 'Word (DOC)', value: 'DOC' },
-  { label: 'Word (DOCX)', value: 'DOCX' },
-  { label: 'Excel (XLS)', value: 'XLS' },
-  { label: 'Excel (XLSX)', value: 'XLSX' }
-]
+const typeOptions = computed(() => [
+  { label: t('archive.fileTypes.pdf'), value: 'PDF' },
+  { label: t('archive.fileTypes.doc'), value: 'DOC' },
+  { label: t('archive.fileTypes.doc'), value: 'DOCX' },
+  { label: t('archive.fileTypes.excel'), value: 'XLS' },
+  { label: t('archive.fileTypes.excel'), value: 'XLSX' }
+])
 
 // Computed
 const hasActiveFilters = computed(() => {
@@ -120,21 +123,21 @@ const hasActiveFilters = computed(() => {
 // Methods
 const getStatusLabel = (status: string) => {
   const statusMap: Record<string, string> = {
-    'signed': 'İmzalandı',
-    'pending': 'Beklemede',
-    'rejected': 'Reddedildi',
-    'archived': 'Arşivlendi'
+    'signed': t('archive.statuses.signed'),
+    'pending': t('archive.statuses.pending'),
+    'expired': t('archive.statuses.expired'),
+    'archived': t('archive.statuses.archived')
   }
   return statusMap[status] || status
 }
 
 const getTypeLabel = (type: string) => {
   const typeMap: Record<string, string> = {
-    'PDF': 'PDF',
-    'DOC': 'Word (DOC)',
-    'DOCX': 'Word (DOCX)',
-    'XLS': 'Excel (XLS)',
-    'XLSX': 'Excel (XLSX)'
+    'PDF': t('archive.fileTypes.pdf'),
+    'DOC': t('archive.fileTypes.doc'),
+    'DOCX': t('archive.fileTypes.doc'),
+    'XLS': t('archive.fileTypes.excel'),
+    'XLSX': t('archive.fileTypes.excel')
   }
   return typeMap[type] || type
 }

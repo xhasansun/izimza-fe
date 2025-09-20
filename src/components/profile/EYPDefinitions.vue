@@ -3,11 +3,11 @@
     <!-- Header with Edit Button -->
     <div class="eyp-header">
       <div class="header-text">
-        <h3>EYP Tanımlamaları</h3>
-        <p>EYP göndermek için gerekli oluşturan bilgilerini buradan ayarlayabilirsiniz.</p>
+        <h3>{{ $t('profile.eypDefinitions.title') }}</h3>
+        <p>{{ $t('profile.eypDefinitions.description') }}</p>
       </div>
       <Button 
-        label="Düzenle" 
+        :label="$t('profile.info.edit')" 
         icon="pi pi-pencil" 
         outlined
         size="small"
@@ -19,14 +19,14 @@
     <Card class="eyp-card">
       <template #header>
         <div class="card-header">
-          <h4>Oluşturan Bilgileri</h4>
+          <h4>{{ $t('profile.eypDefinitions.creatorInfo') }}</h4>
         </div>
       </template>
       <template #content>
         <div class="creator-form">
           <div class="form-row">
             <div class="form-group">
-              <label>Türü</label>
+              <label>{{ $t('profile.eypDefinitions.type') }}</label>
               <Dropdown 
                 v-model="creatorData.type" 
                 :options="typeOptions" 
@@ -38,7 +38,7 @@
             </div>
             
             <div class="form-group">
-              <label>TCKN</label>
+              <label>{{ $t('profile.eypDefinitions.tckn') }}</label>
               <InputText 
                 v-model="creatorData.tckn" 
                 :disabled="!isEditing"
@@ -49,7 +49,7 @@
           
           <div class="form-row">
             <div class="form-group">
-              <label>İsim</label>
+              <label>{{ $t('profile.eypDefinitions.firstName') }}</label>
               <InputText 
                 v-model="creatorData.firstName" 
                 :disabled="!isEditing"
@@ -58,7 +58,7 @@
             </div>
             
             <div class="form-group">
-              <label>Soyisim</label>
+              <label>{{ $t('profile.eypDefinitions.lastName') }}</label>
               <InputText 
                 v-model="creatorData.lastName" 
                 :disabled="!isEditing"
@@ -74,14 +74,14 @@
     <Card class="eyp-card">
       <template #header>
         <div class="card-header">
-          <h4>İletişim Bilgileri</h4>
+          <h4>{{ $t('profile.eypDefinitions.contactInfo') }}</h4>
         </div>
       </template>
       <template #content>
         <div class="contact-form">
           <div class="form-row">
             <div class="form-group">
-              <label>Telefon</label>
+              <label>{{ $t('profile.eypDefinitions.phone') }}</label>
               <InputText 
                 v-model="contactData.phone" 
                 :disabled="!isEditing"
@@ -90,7 +90,7 @@
             </div>
             
             <div class="form-group">
-              <label>Telefon 2</label>
+              <label>{{ $t('profile.eypDefinitions.phone2') }}</label>
               <InputText 
                 v-model="contactData.phone2" 
                 :disabled="!isEditing"
@@ -101,7 +101,7 @@
           
           <div class="form-row">
             <div class="form-group">
-              <label>Email</label>
+              <label>{{ $t('profile.eypDefinitions.email') }}</label>
               <InputText 
                 v-model="contactData.email" 
                 :disabled="!isEditing"
@@ -110,7 +110,7 @@
             </div>
             
             <div class="form-group">
-              <label>Fax</label>
+              <label>{{ $t('profile.eypDefinitions.fax') }}</label>
               <InputText 
                 v-model="contactData.fax" 
                 :disabled="!isEditing"
@@ -121,7 +121,7 @@
           
           <div class="form-row">
             <div class="form-group full-width">
-              <label>Adres</label>
+              <label>{{ $t('profile.eypDefinitions.address') }}</label>
               <Textarea 
                 v-model="contactData.address" 
                 :disabled="!isEditing"
@@ -133,7 +133,7 @@
           
           <div class="form-row">
             <div class="form-group">
-              <label>Mahalle</label>
+              <label>{{ $t('profile.eypDefinitions.district') }}</label>
               <InputText 
                 v-model="contactData.district" 
                 :disabled="!isEditing"
@@ -142,7 +142,7 @@
             </div>
             
             <div class="form-group">
-              <label>Şehir</label>
+              <label>{{ $t('profile.eypDefinitions.city') }}</label>
               <InputText 
                 v-model="contactData.city" 
                 :disabled="!isEditing"
@@ -153,7 +153,7 @@
           
           <div class="form-row">
             <div class="form-group">
-              <label>Ülke</label>
+              <label>{{ $t('profile.eypDefinitions.country') }}</label>
               <InputText 
                 v-model="contactData.country" 
                 :disabled="!isEditing"
@@ -162,7 +162,7 @@
             </div>
             
             <div class="form-group">
-              <label>Web Adresi</label>
+              <label>{{ $t('profile.eypDefinitions.website') }}</label>
               <InputText 
                 v-model="contactData.website" 
                 :disabled="!isEditing"
@@ -177,13 +177,13 @@
     <!-- Action Buttons -->
     <div v-if="isEditing" class="form-actions">
       <Button 
-        label="İptal" 
+        :label="$t('profile.info.cancel')" 
         text 
         class="cancel-btn"
         @click="cancelEdit"
       />
       <Button 
-        label="Kaydet" 
+        :label="$t('profile.info.save')" 
         icon="pi pi-check" 
         class="save-btn"
         @click="saveDefinitions"
@@ -267,6 +267,7 @@ const resetFormData = () => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Header */

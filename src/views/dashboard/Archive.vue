@@ -4,8 +4,8 @@
       <div class="page-header">
         <div class="header-content">
           <div class="header-text">
-            <h1>Arşiv</h1>
-            <p>Tüm dokümanlarınızı görüntüleyin ve yönetin</p>
+            <h1>{{ $t('archive.title') }}</h1>
+            <p>{{ $t('archive.subtitle') }}</p>
           </div>
         </div>
       </div>

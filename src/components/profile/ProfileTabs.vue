@@ -51,7 +51,8 @@ defineEmits<{
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  justify-content: center;
+  justify-content: flex-start;
+  scroll-behavior: smooth;
 }
 
 .tabs-nav::-webkit-scrollbar {
@@ -62,12 +63,12 @@ defineEmits<{
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
   border: 1px solid transparent;
   background: transparent;
   color: #64748b;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   border-radius: 12px;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -98,17 +99,81 @@ defineEmits<{
   font-size: 1rem;
 }
 
+/* Removed English-specific styles - using same size for both languages */
+
+/* Desktop - center tabs if they fit */
+@media (min-width: 1200px) {
+  .tabs-nav {
+    justify-content: center;
+  }
+}
+
+/* Tablet and smaller - enable horizontal scroll */
+@media (max-width: 1199px) {
+  .tabs-nav {
+    justify-content: flex-start;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  .tabs-container {
+    position: relative;
+  }
+  
+  /* Add subtle fade effect at edges to indicate scrollability */
+  .tabs-container::before,
+  .tabs-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .tabs-container::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,0.9), transparent);
+    border-radius: 16px 0 0 16px;
+  }
+  
+  .tabs-container::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,0.9), transparent);
+    border-radius: 0 16px 16px 0;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .tabs-container {
-    padding: 0.25rem;
+    padding: 0.1875rem; /* Slightly increased to give more breathing room */
     margin: 0 -0.5rem;
     border-radius: 12px;
   }
   
+  /* Remove fade effects on mobile since we show icons only */
+  .tabs-container::before,
+  .tabs-container::after {
+    display: none;
+  }
+  
+  .tabs-nav {
+    justify-content: space-around;
+    padding-left: 0;
+    padding-right: 0;
+    gap: 0.125rem; /* Reduced gap between tabs */
+  }
+  
   .tab-button {
-    padding: 0.625rem 1rem;
-    font-size: 0.8125rem;
+    padding: 0.375rem 0.5rem; /* Further reduced padding for tighter fit */
+    font-size: 0.75rem;
+    /* flex: 1; removed to allow natural sizing */
+    justify-content: center;
+    min-width: auto;
+    border-radius: 6px; /* Even smaller border radius */
+    margin: 0.0625rem; /* Small margin to prevent overflow */
   }
   
   .tab-button span {
@@ -116,19 +181,7 @@ defineEmits<{
   }
   
   .tab-button i {
-    font-size: 1.125rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .tabs-nav {
-    justify-content: space-around;
-  }
-  
-  .tab-button {
-    flex: 1;
-    justify-content: center;
-    min-width: auto;
+    font-size: 1rem; /* Slightly smaller icon */
   }
 }
 </style>

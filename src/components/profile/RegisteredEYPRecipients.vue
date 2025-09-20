@@ -4,9 +4,9 @@
     <Card class="empty-state-card">
       <template #header>
         <div class="card-header">
-          <h3>Kayıtlı EYP Alıcıları</h3>
+          <h3>{{ $t('profile.eypRecipients.title') }}</h3>
           <Button 
-            label="Yeni EYP Alıcısı" 
+            :label="$t('profile.eypRecipients.addEYPRecipient')" 
             icon="pi pi-plus" 
             class="add-eyp-recipient-btn"
             outlined
@@ -18,8 +18,8 @@
       <template #content>
         <div class="empty-state">
           <i class="pi pi-user-plus empty-icon"></i>
-          <h3>Henüz kayıtlı alıcınız yok</h3>
-          <p>Kayıtlı alıcı oluşturmak için 'Yeni EYP Alıcısı' butonuna tıklayın.</p>
+          <h3>{{ $t('profile.eypRecipients.noEYPRecipients') }}</h3>
+          <p>{{ $t('profile.eypRecipients.addFirstEYPRecipient') }}</p>
         </div>
       </template>
     </Card>
@@ -42,6 +42,7 @@ const addNewEYPRecipient = () => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 /* Card Header */

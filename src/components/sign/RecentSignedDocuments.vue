@@ -3,9 +3,9 @@
   <Card class="recent-signed">
     <template #header>
       <div class="section-header">
-        <h2>Son İmzalanan Dökümanlar</h2>
+        <h2>{{ $t('sign.recentSigned.title') }}</h2>
         <Button 
-          label="Tümünü Gör" 
+          :label="$t('sign.recentSigned.viewAll')" 
           text 
           class="view-all-btn"
           @click="$router.push('/archive')"
@@ -30,13 +30,13 @@
             </div>
           </div>
           <div class="doc-status">
-            <span class="status-badge signed">İmzalandı</span>
+            <span class="status-badge signed">{{ $t('sign.recentSigned.signed') }}</span>
           </div>
         </div>
         
         <div v-if="recentSignedDocs.length === 0" class="empty-state">
           <i class="pi pi-file-o"></i>
-          <p>Henüz imzalanmış döküman bulunmuyor</p>
+          <p>{{ $t('sign.recentSigned.noDocuments') }}</p>
         </div>
       </div>
     </template>

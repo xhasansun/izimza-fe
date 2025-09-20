@@ -33,10 +33,10 @@
             to="/dashboard" 
             class="nav-link"
             :class="{ active: $route.name === 'Dashboard' }"
-            v-tooltip.right="isCollapsed ? 'Anasayfa' : ''"
+            v-tooltip.right="isCollapsed ? $t('sidebar.dashboard') : ''"
           >
             <i class="pi pi-home"></i>
-            <span v-if="!isCollapsed">Anasayfa</span>
+            <span v-if="!isCollapsed">{{ $t('sidebar.dashboard') }}</span>
           </router-link>
         </li>
         
@@ -45,10 +45,10 @@
             to="/sign" 
             class="nav-link"
             :class="{ active: $route.path === '/sign' }"
-            v-tooltip.right="isCollapsed ? 'İmzala' : ''"
+            v-tooltip.right="isCollapsed ? $t('sidebar.sign') : ''"
           >
             <i class="pi pi-pencil"></i>
-            <span v-if="!isCollapsed">İmzala</span>
+            <span v-if="!isCollapsed">{{ $t('sidebar.sign') }}</span>
           </router-link>
         </li>
         
@@ -57,10 +57,10 @@
             to="/timestamp" 
             class="nav-link"
             :class="{ active: $route.path === '/timestamp' }"
-            v-tooltip.right="isCollapsed ? 'Zaman Damgala' : ''"
+            v-tooltip.right="isCollapsed ? $t('sidebar.timestamp') : ''"
           >
             <i class="pi pi-clock"></i>
-            <span v-if="!isCollapsed">Zaman Damgala</span>
+            <span v-if="!isCollapsed">{{ $t('sidebar.timestamp') }}</span>
           </router-link>
         </li>
         
@@ -69,10 +69,10 @@
             to="/archive" 
             class="nav-link"
             :class="{ active: $route.path === '/archive' }"
-            v-tooltip.right="isCollapsed ? 'Arşiv' : ''"
+            v-tooltip.right="isCollapsed ? $t('sidebar.archive') : ''"
           >
             <i class="pi pi-folder"></i>
-            <span v-if="!isCollapsed">Arşiv</span>
+            <span v-if="!isCollapsed">{{ $t('sidebar.archive') }}</span>
           </router-link>
         </li>
       </ul>
@@ -81,18 +81,18 @@
     <!-- Support Section -->
     <div class="sidebar-footer" v-if="!isCollapsed">
       <div class="support-section">
-        <h4>Destek</h4>
+        <h4>{{ $t('sidebar.support') }}</h4>
         <ul class="support-list">
           <li>
             <a href="#" class="support-link">
               <i class="pi pi-question-circle"></i>
-              <span>Yardım</span>
+              <span>{{ $t('sidebar.help') }}</span>
             </a>
           </li>
           <li>
             <a href="#" class="support-link">
               <i class="pi pi-info-circle"></i>
-              <span>Geri Bildirim</span>
+              <span>{{ $t('sidebar.feedback') }}</span>
             </a>
           </li>
         </ul>
