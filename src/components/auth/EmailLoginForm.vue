@@ -1,12 +1,12 @@
 <template>
   <div class="login-mode-content">
     <div class="form-group">
-      <label for="email" class="form-label">E-Posta</label>
+      <label for="email" class="form-label">{{ $t('auth.email') }}</label>
       <InputText
         id="email"
         v-model="email"
         type="email"
-        placeholder="ornek@email.com"
+        :placeholder="$t('auth.email')"
         :class="{ 'p-invalid': emailError }"
         class="form-input"
         required
@@ -17,11 +17,11 @@
     </div>
 
     <div class="form-group">
-      <label for="password" class="form-label">Şifre</label>
+      <label for="password" class="form-label">{{ $t('auth.password') }}</label>
       <Password
         id="password"
         v-model="password"
-        placeholder="Şifrenizi girin"
+        :placeholder="$t('auth.password')"
         :class="{ 'p-invalid': passwordError }"
         class="form-input"
         :feedback="false"
@@ -36,10 +36,10 @@
     <div class="form-options">
       <div class="remember-me">
         <Checkbox v-model="rememberMe" inputId="remember" binary />
-        <label for="remember" class="remember-label">Beni hatırla</label>
+        <label for="remember" class="remember-label">{{ $t('auth.rememberMe') }}</label>
       </div>
       <a href="#" class="forgot-password" @click.prevent="$emit('forgot-password')">
-        Şifremi unuttum
+        {{ $t('auth.forgotPasswordLink') }}
       </a>
     </div>
   </div>

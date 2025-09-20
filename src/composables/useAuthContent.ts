@@ -1,35 +1,38 @@
 import type { LoginMode } from '@/stores/auth'
+import { useI18n } from 'vue-i18n'
 
 export const useAuthContent = () => {
+  const { t } = useI18n()
+
   const getPageTitle = (mode: LoginMode) => {
     switch (mode) {
-      case 'email': return 'İzİmza\'ya Giriş Yap'
-      case 'mobile': return 'Mobil İmza ile Giriş'
-      case 'esignature': return 'E-İmza ile Giriş'
-      case 'register': return 'Kayıt Ol'
-      case 'forgot-password': return 'Parolanızı mı unuttunuz?'
-      default: return 'İzİmza\'ya Giriş Yap'
+      case 'email': return t('auth.emailLogin')
+      case 'mobile': return t('auth.mobileLogin')
+      case 'esignature': return t('auth.eSignatureLogin')
+      case 'register': return t('auth.register')
+      case 'forgot-password': return t('auth.forgotPassword')
+      default: return t('auth.emailLogin')
     }
   }
 
   const getPageSubtitle = (mode: LoginMode) => {
     switch (mode) {
-      case 'email': return 'Dijital imza süreçlerinizi yönetmek için giriş yapın'
-      case 'mobile': return 'Mobil imzanız ile güvenli giriş yapın'
-      case 'esignature': return 'E-imza sertifikanız ile güvenli giriş yapın'
-      case 'register': return 'İzİmza hesabınızı oluşturun ve dijital imza dünyasına adım atın'
-      case 'forgot-password': return 'Şifrenizi sıfırlamak için e-posta adresinizi giriniz. Size şifre sıfırlama e-postası göndereceğiz.'
-      default: return 'Dijital imza süreçlerinizi yönetmek için giriş yapın'
+      case 'email': return t('auth.emailSubtitle')
+      case 'mobile': return t('auth.mobileSubtitle')
+      case 'esignature': return t('auth.eSignatureSubtitle')
+      case 'register': return t('auth.registerSubtitle')
+      case 'forgot-password': return t('auth.forgotSubtitle')
+      default: return t('auth.emailSubtitle')
     }
   }
 
   const getButtonLabel = (mode: LoginMode) => {
     switch (mode) {
       case 'email': 
-      case 'mobile': return 'Giriş Yap'
-      case 'register': return 'Kayıt Ol'
-      case 'forgot-password': return 'Gönder'
-      default: return 'Giriş Yap'
+      case 'mobile': return t('auth.login')
+      case 'register': return t('auth.registerButton')
+      case 'forgot-password': return t('auth.sendResetLink')
+      default: return t('auth.login')
     }
   }
 

@@ -1,24 +1,32 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/yup'
-import { emailLoginSchema, mobileLoginSchema, registerSchema, forgotPasswordSchema } from '@/schemas/auth/auth'
+import { useI18n } from 'vue-i18n'
+import { 
+  createEmailLoginSchema, 
+  createMobileLoginSchema, 
+  createRegisterSchema, 
+  createForgotPasswordSchema 
+} from '@/schemas/auth/auth'
 import type { LoginMode } from '@/stores/auth'
 
 export const useAuthValidation = (mode: LoginMode) => {
+  const { t } = useI18n()
+  
   const getSchema = () => {
     switch (mode) {
       case 'email':
-        return emailLoginSchema
+        return createEmailLoginSchema(t)
       case 'mobile':
-        return mobileLoginSchema
+        return createMobileLoginSchema(t)
       case 'register':
-        return registerSchema
+        return createRegisterSchema(t)
       case 'forgot-password':
-        return forgotPasswordSchema
+        return createForgotPasswordSchema(t)
       case 'esignature':
         // E-signature doesn't need validation (download-based)
         return null
       default:
-        return emailLoginSchema
+        return createEmailLoginSchema(t)
     }
   }
 

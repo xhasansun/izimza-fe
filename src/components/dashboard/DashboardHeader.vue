@@ -22,6 +22,17 @@
           severity="secondary"
           @click="showNotifications = !showNotifications"
         />
+
+        <!-- Language Switcher -->
+        <div class="language-switcher">
+          <Button 
+            :label="currentLanguage === 'tr' ? '🇹🇷 TR' : '🇬🇧 EN'"
+            class="action-btn language-btn"
+            text
+            severity="secondary"
+            @click="toggleLanguage"
+          />
+        </div>
         
         <!-- User Profile Dropdown -->
         <div class="user-profile" @click="showUserMenu = !showUserMenu">
@@ -59,6 +70,8 @@
 import { ref, computed, toRefs } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useI18n } from 'vue-i18n'
+import { switchLanguage } from '@/locales'
 import Button from 'primevue/button'
 import Avatar from 'primevue/avatar'
 
@@ -78,10 +91,14 @@ defineEmits<{
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { locale } = useI18n()
 
 // Reactive state
 const showNotifications = ref(false)
 const showUserMenu = ref(false)
+
+// Language state
+const currentLanguage = computed(() => locale.value)
 
 // Computed - removed pageTitle as it's no longer needed
 
@@ -95,6 +112,11 @@ const handleLogout = () => {
   showUserMenu.value = false
   authStore.logout()
   router.push('/login')
+}
+
+const toggleLanguage = () => {
+  const newLanguage = currentLanguage.value === 'tr' ? 'en' : 'tr'
+  switchLanguage(newLanguage)
 }
 
 // Close dropdowns when clicking outside
@@ -174,7 +196,18 @@ if (typeof window !== 'undefined') {
 
 .action-btn:hover {
   background: #f3f4f6;
-  color: #081e52;
+  color: #374151;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+}
+
+.language-btn {
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 70px;
 }
 
 .user-profile {

@@ -1,12 +1,12 @@
 <template>
   <div class="login-mode-content">
     <div class="form-group">
-      <label for="forgotEmail" class="form-label">E-Posta</label>
+      <label for="forgotEmail" class="form-label">{{ $t('auth.email') }}</label>
       <InputText
         id="forgotEmail"
         v-model="forgotEmail"
         type="email"
-        placeholder="ornek@email.com"
+        :placeholder="$t('auth.emailPlaceholder')"
         :class="{ 'p-invalid': forgotEmailError }"
         class="form-input"
         required

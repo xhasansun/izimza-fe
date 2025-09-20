@@ -2,11 +2,11 @@
   <div class="login-mode-content">
     <div class="form-row">
       <div class="form-group">
-        <label for="firstName" class="form-label">Ad *</label>
+        <label for="firstName" class="form-label">{{ $t('auth.firstName') }} *</label>
         <InputText
           id="firstName"
           v-model="firstName"
-          placeholder="Adınızı girin"
+          :placeholder="$t('auth.firstNamePlaceholder')"
           :class="{ 'p-invalid': firstNameError }"
           class="form-input"
           required
@@ -17,11 +17,11 @@
       </div>
       
       <div class="form-group">
-        <label for="lastName" class="form-label">Soyad *</label>
+        <label for="lastName" class="form-label">{{ $t('auth.lastName') }} *</label>
         <InputText
           id="lastName"
           v-model="lastName"
-          placeholder="Soyadınızı girin"
+          :placeholder="$t('auth.lastNamePlaceholder')"
           :class="{ 'p-invalid': lastNameError }"
           class="form-input"
           required
@@ -33,12 +33,12 @@
     </div>
 
     <div class="form-group">
-      <label for="registerEmail" class="form-label">E-Posta *</label>
+      <label for="registerEmail" class="form-label">{{ $t('auth.email') }} *</label>
       <InputText
         id="registerEmail"
         v-model="registerEmail"
         type="email"
-        placeholder="ornek@email.com"
+        :placeholder="$t('auth.emailPlaceholder')"
         :class="{ 'p-invalid': registerEmailError }"
         class="form-input"
         required
@@ -50,11 +50,11 @@
 
     <div class="form-row">
       <div class="form-group">
-        <label for="registerPassword" class="form-label">Şifre *</label>
+        <label for="registerPassword" class="form-label">{{ $t('auth.password') }} *</label>
         <Password
           id="registerPassword"
           v-model="registerPassword"
-          placeholder="Şifrenizi girin"
+          :placeholder="$t('auth.passwordPlaceholder')"
           :class="{ 'p-invalid': registerPasswordError }"
           class="form-input"
           :feedback="false"
@@ -67,11 +67,11 @@
       </div>
 
       <div class="form-group">
-        <label for="confirmPassword" class="form-label">Şifre Doğrulama *</label>
+        <label for="confirmPassword" class="form-label">{{ $t('auth.confirmPassword') }} *</label>
         <Password
           id="confirmPassword"
           v-model="confirmPassword"
-          placeholder="Şifrenizi tekrar girin"
+          :placeholder="$t('auth.confirmPasswordPlaceholder')"
           :class="{ 'p-invalid': confirmPasswordError }"
           class="form-input"
           :feedback="false"
@@ -88,7 +88,7 @@
       <div class="terms-checkbox">
         <Checkbox v-model="acceptTerms" inputId="terms" binary @change="validateTerms" />
         <label for="terms" class="terms-label">
-          İzimza Kullanım Şartları'nı kabul ediyorum. Aydınlatma Metni'ni okudum ve anladım.
+          {{ $t('auth.termsText') }}
         </label>
       </div>
       <small v-if="termsError" class="p-error">{{ termsError }}</small>
@@ -98,6 +98,7 @@
 
 <script setup lang="ts">
 import { computed, watch, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useFieldValidation } from '@/composables/useFieldValidation'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
@@ -126,6 +127,7 @@ const termsError = ref('')
 
 // Use field validation composable
 const { validateField } = useFieldValidation()
+const { t } = useI18n()
 
 // Validation functions using Yup schema
 const validateFirstName = async () => {
@@ -151,7 +153,7 @@ const validatePassword = async () => {
 const validateConfirmPassword = async () => {
   try {
     const schemas = await import('@/schemas/auth/auth')
-    const schema = schemas.registerSchema
+    const schema = schemas.createRegisterSchema(t)
     
     // Create a temporary object with both password fields for validation
     const tempData = {

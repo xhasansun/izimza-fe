@@ -1,84 +1,96 @@
 import * as yup from 'yup'
 
-// Email Login Schema
-export const emailLoginSchema = yup.object({
+// Email Login Schema Factory
+export const createEmailLoginSchema = (t: (key: string) => string) => yup.object({
   email: yup
     .string()
-    .email('Geçerli bir e-posta adresi girin')
+    .email(t('auth.validation.emailInvalid'))
     .matches(
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-      'Lütfen doğru formatta E-posta adresi giriniz.'
+      t('auth.validation.emailFormat')
     )
-    .required('E-posta adresi gerekli'),
+    .required(t('auth.validation.emailRequired')),
   password: yup
     .string()
-    .min(6, 'Şifre en az 6 karakter olmalı')
-    .required('Şifre gerekli'),
+    .min(6, t('auth.validation.passwordMin'))
+    .required(t('auth.validation.passwordRequired')),
   rememberMe: yup.boolean().default(false)
 })
 
-// Mobile Login Schema
-export const mobileLoginSchema = yup.object({
+// Backward compatibility
+export const emailLoginSchema = createEmailLoginSchema((key) => key)
+
+// Mobile Login Schema Factory
+export const createMobileLoginSchema = (t: (key: string) => string) => yup.object({
   selectedOperator: yup
     .string()
-    .required('Operatör seçimi gerekli'),
+    .required(t('auth.validation.operatorRequired')),
   phoneNumber: yup
     .string()
-    .required('Telefon numarası gerekli')
-    .test('starts-with-5', 'Numara 5 rakamı ile başlamalıdır', (value) => {
+    .required(t('auth.validation.phoneRequired'))
+    .test('starts-with-5', t('auth.validation.phoneStartsWith5'), (value) => {
       if (!value) return true // required zaten kontrol ediyor
       return value.charAt(0) === '5'
     })
-    .matches(/^5[0-9]{9}$/, 'Telefon numarası 10 haneli olmalıdır (5XXXXXXXXX)')
+    .matches(/^5[0-9]{9}$/, t('auth.validation.phoneFormat'))
 })
 
-// Register Schema
-export const registerSchema = yup.object({
+// Backward compatibility
+export const mobileLoginSchema = createMobileLoginSchema((key) => key)
+
+// Register Schema Factory
+export const createRegisterSchema = (t: (key: string) => string) => yup.object({
   firstName: yup
     .string()
-    .min(2, 'Ad en az 2 karakter olmalı')
-    .required('Ad gerekli'),
+    .min(2, t('auth.validation.firstNameMin'))
+    .required(t('auth.validation.firstNameRequired')),
   lastName: yup
     .string()
-    .min(2, 'Soyad en az 2 karakter olmalı')
-    .required('Soyad gerekli'),
+    .min(2, t('auth.validation.lastNameMin'))
+    .required(t('auth.validation.lastNameRequired')),
   registerEmail: yup
     .string()
-    .email('Geçerli bir e-posta adresi girin')
+    .email(t('auth.validation.emailInvalid'))
     .matches(
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-      'E-posta adresi geçerli bir domain içermelidir (örn: user@example.com)'
+      t('auth.validation.emailFormat')
     )
-    .required('E-posta adresi gerekli'),
+    .required(t('auth.validation.emailRequired')),
   registerPassword: yup
     .string()
-    .min(6, 'Şifre en az 6 karakter olmalı')
+    .min(6, t('auth.validation.passwordMin'))
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-      'Şifre en az bir büyük harf, bir küçük harf ve bir rakam içermelidir'
+      t('auth.validation.passwordStrength')
     )
-    .required('Şifre gerekli'),
+    .required(t('auth.validation.passwordRequired')),
   confirmPassword: yup
     .string()
-    .oneOf([yup.ref('registerPassword')], 'Şifreler eşleşmiyor')
-    .required('Şifre doğrulama gerekli'),
+    .oneOf([yup.ref('registerPassword')], t('auth.validation.passwordsNotMatch'))
+    .required(t('auth.validation.confirmPasswordRequired')),
   acceptTerms: yup
     .boolean()
-    .oneOf([true], 'Kullanım şartlarını kabul etmelisiniz')
-    .required('Kullanım şartlarını kabul etmelisiniz')
+    .oneOf([true], t('auth.validation.termsAccept'))
+    .required(t('auth.validation.termsRequired'))
 })
 
-// Forgot Password Schema
-export const forgotPasswordSchema = yup.object({
+// Backward compatibility
+export const registerSchema = createRegisterSchema((key) => key)
+
+// Forgot Password Schema Factory
+export const createForgotPasswordSchema = (t: (key: string) => string) => yup.object({
   forgotEmail: yup
     .string()
-    .email('Geçerli bir e-posta adresi girin')
+    .email(t('auth.validation.emailInvalid'))
     .matches(
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-      'E-posta adresi geçerli bir domain içermelidir (örn: user@example.com)'
+      t('auth.validation.emailFormat')
     )
-    .required('E-posta adresi gerekli')
+    .required(t('auth.validation.emailRequired'))
 })
+
+// Backward compatibility
+export const forgotPasswordSchema = createForgotPasswordSchema((key) => key)
 
 // Type definitions
 export type EmailLoginForm = yup.InferType<typeof emailLoginSchema>

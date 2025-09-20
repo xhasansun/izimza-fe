@@ -2,19 +2,19 @@
   <div class="login-mode-content">
     <div class="esignature-download-section">
       <p class="download-instruction">
-        E-İmza ile giriş yapabilmek için önce imzalayıcı uygulamasını indirmeniz gerekmektedir.
+        {{ $t('auth.eSignatureDescription') }}
       </p>
       
       <div class="download-buttons">
         <Button
-          label="Windows için İmzalayıcıyı İndir"
+          :label="$t('auth.downloadForWindows')"
           icon="pi pi-download"
           class="download-btn windows-btn"
           outlined
           @click="$emit('download-windows')"
         />
         <Button
-          label="Mac için İmzalayıcıyı İndir"
+          :label="$t('auth.downloadForMac')"
           icon="pi pi-download"
           class="download-btn mac-btn"
           outlined
@@ -24,10 +24,10 @@
 
       <div class="retry-section">
         <p class="retry-instruction">
-          İmzalayıcıyı indirdikten ve kurduktantan sonra aşağıdaki butona tıklayın.
+          {{ $t('auth.afterDownloadText') }}
         </p>
         <Button
-          label="Tekrar Dene"
+          :label="$t('auth.retry')"
           icon="pi pi-refresh"
           class="retry-btn"
           @click="$emit('retry')"

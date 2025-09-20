@@ -1,14 +1,14 @@
 <template>
   <div class="login-mode-content">
     <div class="form-group">
-      <label for="operator" class="form-label">Operatör</label>
+      <label for="operator" class="form-label">{{ $t('auth.operator') }}</label>
       <Dropdown
         id="operator"
         v-model="selectedOperator"
         :options="operators"
         optionLabel="label"
         optionValue="value"
-        placeholder="Operatör seçiniz"
+        :placeholder="$t('auth.selectOperator')"
         class="form-input"
         :class="{ 'p-invalid': operatorError }"
         @change="validateOperator"
@@ -17,12 +17,12 @@
     </div>
 
     <div class="form-group">
-      <label for="phoneNumber" class="form-label">Telefon Numarası</label>
+      <label for="phoneNumber" class="form-label">{{ $t('auth.phoneNumber') }}</label>
       <InputText
         id="phoneNumber"
         v-model="phoneNumber"
         type="tel"
-        placeholder="5XX XXX XXXX"
+        :placeholder="$t('auth.phoneNumberPlaceholder')"
         :class="{ 'p-invalid': phoneError }"
         class="form-input"
         maxlength="10"

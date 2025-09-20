@@ -5,6 +5,17 @@
     
     <!-- Login Card -->
     <div class="login-card">
+      <!-- Language Switcher - Absolute positioned -->
+      <div class="language-switcher-auth">
+        <Button 
+          :label="currentLanguage === 'tr' ? '🇹🇷 TR' : '🇬🇧 EN'"
+          class="language-btn-auth"
+          text
+          size="small"
+          @click="toggleLanguage"
+        />
+      </div>
+      
       <div class="login-content">
         <!-- Left Side - Login Form -->
         <div class="login-form-section">
@@ -67,20 +78,20 @@
             />
 
             <div v-if="authStore.loginMode === 'email' || authStore.loginMode === 'mobile' || authStore.loginMode === 'esignature'" class="divider">
-              <span>veya</span>
+              <span>{{ $t('footer.or') }}</span>
             </div>
 
             <div v-if="authStore.loginMode === 'email' || authStore.loginMode === 'mobile' || authStore.loginMode === 'esignature'" class="alternative-login">
               <!-- Email mode: Show E-İmza (sol) and Mobil İmza (sağ) options -->
               <template v-if="authStore.loginMode === 'email'">
                 <Button
-                  label="E-İmza ile Giriş"
+                  :label="$t('auth.altLoginButtons.eSignatureLogin')"
                   class="alt-login-btn e-signature"
                   outlined
                   @click="() => authStore.setLoginMode('esignature')"
                 />
                 <Button
-                  label="Mobil İmza ile Giriş"
+                  :label="$t('auth.altLoginButtons.mobileSignatureLogin')"
                   class="alt-login-btn mobile-signature"
                   outlined
                   @click="() => authStore.setLoginMode('mobile')"
@@ -90,13 +101,13 @@
               <!-- Mobile mode: Show E-İmza (sol) and E-Posta (sağ - aynı pozisyon) options -->
               <template v-else-if="authStore.loginMode === 'mobile'">
                 <Button
-                  label="E-İmza ile Giriş"
+                  :label="$t('auth.altLoginButtons.eSignatureLogin')"
                   class="alt-login-btn e-signature"
                   outlined
                   @click="() => authStore.setLoginMode('esignature')"
                 />
                 <Button
-                  label="E-Posta ve Şifre ile Giriş"
+                  :label="$t('auth.altLoginButtons.emailPasswordLogin')"
                   class="alt-login-btn email-login"
                   outlined
                   @click="() => authStore.setLoginMode('email')"
@@ -106,13 +117,13 @@
               <!-- E-signature mode: Show E-Posta (sol - aynı pozisyon) and Mobil İmza (sağ) options -->
               <template v-else-if="authStore.loginMode === 'esignature'">
                 <Button
-                  label="E-Posta ve Şifre ile Giriş"
+                  :label="$t('auth.altLoginButtons.emailPasswordLogin')"
                   class="alt-login-btn email-login"
                   outlined
                   @click="() => authStore.setLoginMode('email')"
                 />
                 <Button
-                  label="Mobil İmza ile Giriş"
+                  :label="$t('auth.altLoginButtons.mobileSignatureLogin')"
                   class="alt-login-btn mobile-signature"
                   outlined
                   @click="() => authStore.setLoginMode('mobile')"
@@ -121,18 +132,18 @@
             </div>
 
             <div v-if="authStore.loginMode === 'email'" class="signup-link">
-              <span>Hesabınız yok mu? </span>
-              <a href="#" @click.prevent="() => authStore.setLoginMode('register')">Kayıt olun</a>
+              <span>{{ $t('footer.noAccount') }} </span>
+              <a href="#" @click.prevent="() => authStore.setLoginMode('register')">{{ $t('footer.signUp') }}</a>
             </div>
             
             <div v-else-if="authStore.loginMode === 'register'" class="signup-link">
-              <span>Zaten hesabınız var mı? </span>
-              <a href="#" @click.prevent="() => authStore.setLoginMode('email')">Giriş yapın</a>
+              <span>{{ $t('footer.hasAccount') }} </span>
+              <a href="#" @click.prevent="() => authStore.setLoginMode('email')">{{ $t('footer.signIn') }}</a>
             </div>
             
             <div v-else-if="authStore.loginMode === 'forgot-password'" class="signup-link">
               <a href="#" @click.prevent="() => authStore.setLoginMode('email')" class="back-to-login">
-                <i class="pi pi-arrow-left"></i> Giriş'e geri dön
+                <i class="pi pi-arrow-left"></i> {{ $t('footer.backToLogin') }}
               </a>
             </div>
           </div>
@@ -155,9 +166,11 @@
 import { computed, watch, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useAuthContent } from '@/composables/useAuthContent'
 import { useESignatureDownload } from '@/composables/useESignatureDownload'
+import { switchLanguage } from '@/locales'
 import Button from 'primevue/button'
 import Toast from 'primevue/toast'
 
@@ -172,9 +185,18 @@ import ProcessSteps from '@/components/auth/ProcessSteps.vue'
 const router = useRouter()
 const toast = useToast()
 const authStore = useAuthStore()
+const { locale, t } = useI18n()
 
 // Content helpers
 const { getPageTitle, getPageSubtitle, getButtonLabel } = useAuthContent()
+
+// Language state and functions
+const currentLanguage = computed(() => locale.value)
+
+const toggleLanguage = () => {
+  const newLanguage = currentLanguage.value === 'tr' ? 'en' : 'tr'
+  switchLanguage(newLanguage)
+}
 
 // E-Signature download functionality
 const { downloadForWindows, downloadForMac, retryESignature } = useESignatureDownload()
@@ -209,8 +231,8 @@ const handleLogin = async () => {
   if (!isFormValid.value) {
     toast.add({
       severity: 'warn',
-      summary: 'Uyarı',
-      detail: 'Lütfen tüm alanları doğru şekilde doldurun.',
+      summary: t('notifications.warning'),
+      detail: t('notifications.fillAllFields'),
       life: 3000
     })
     return
@@ -224,8 +246,8 @@ const handleLogin = async () => {
       if (result.success) {
         toast.add({
           severity: 'success',
-          summary: 'Başarılı',
-          detail: 'Giriş başarılı! Yönlendiriliyorsunuz...',
+          summary: t('notifications.success'),
+          detail: t('notifications.loginSuccess'),
           life: 3000
         })
         
@@ -235,8 +257,8 @@ const handleLogin = async () => {
       } else {
         toast.add({
           severity: 'error',
-          summary: 'Hata',
-          detail: result.error || 'Giriş başarısız',
+          summary: t('notifications.error'),
+          detail: result.error || t('notifications.loginFailed'),
           life: 5000
         })
       }
@@ -244,8 +266,8 @@ const handleLogin = async () => {
       // Mobil imza demo
       toast.add({
         severity: 'success',
-        summary: 'Başarılı',
-        detail: 'Mobil imza ile giriş başarılı! Yönlendiriliyorsunuz...',
+        summary: t('notifications.success'),
+        detail: t('notifications.mobileLoginSuccess'),
         life: 3000
       })
       
@@ -255,31 +277,31 @@ const handleLogin = async () => {
     } else if (authStore.loginMode === 'register') {
       toast.add({
         severity: 'success',
-        summary: 'Başarılı',
-        detail: 'Kayıt işlemi başarılı! Giriş yapabilirsiniz.',
+        summary: t('notifications.success'),
+        detail: t('notifications.registerSuccess'),
         life: 3000
       })
       authStore.setLoginMode('email')
     } else if (authStore.loginMode === 'forgot-password') {
       toast.add({
         severity: 'success',
-        summary: 'E-posta Gönderildi',
-        detail: 'Şifre sıfırlama linki e-posta adresinize gönderildi.',
+        summary: t('notifications.emailSent'),
+        detail: t('notifications.passwordResetSent'),
         life: 5000
       })
     } else if (authStore.loginMode === 'esignature') {
       toast.add({
         severity: 'info',
-        summary: 'Bilgi',
-        detail: 'E-İmza ile giriş özelliği yakında aktif olacak',
+        summary: t('notifications.info'),
+        detail: t('notifications.eSignatureComingSoon'),
         life: 3000
       })
     }
   } catch (error) {
     toast.add({
       severity: 'error',
-      summary: 'Hata',
-      detail: 'Bir hata oluştu. Lütfen tekrar deneyin.',
+      summary: t('notifications.error'),
+      detail: t('notifications.generalError'),
       life: 5000
     })
   }
@@ -325,6 +347,7 @@ const handleLogin = async () => {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
   border-radius: 20px;
   padding: 2rem;
   width: 100%;
@@ -529,6 +552,29 @@ const handleLogin = async () => {
   color: #0a1d47 !important;
 }
 
+/* Language Switcher Auth */
+.language-switcher-auth {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+.language-btn-auth {
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 70px;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+
+.language-btn-auth:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #374151;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .login-container {
@@ -570,6 +616,16 @@ const handleLogin = async () => {
   
   .alt-login-btn {
     width: 100%;
+  }
+  
+  .language-switcher-auth {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  
+  .language-btn-auth {
+    min-width: 60px;
+    font-size: 0.8rem;
   }
 }
 </style>

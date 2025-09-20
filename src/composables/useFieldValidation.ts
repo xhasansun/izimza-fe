@@ -1,10 +1,12 @@
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 /**
  * Generic field validation composable
  * Yup schema ile tek tek field validation yapar
  */
 export const useFieldValidation = () => {
+  const { t } = useI18n()
   
   /**
    * Generic field validator
@@ -20,9 +22,28 @@ export const useFieldValidation = () => {
     errorRef: any
   ) => {
     try {
-      // Dynamic schema import
+      // Dynamic schema import with i18n support
       const schemas = await import('@/schemas/auth/auth')
-      const schema = (schemas as any)[schemaName]
+      let schema
+      
+      // Use new factory functions with i18n
+      switch (schemaName) {
+        case 'emailLoginSchema':
+          schema = (schemas as any).createEmailLoginSchema(t)
+          break
+        case 'mobileLoginSchema':
+          schema = (schemas as any).createMobileLoginSchema(t)
+          break
+        case 'registerSchema':
+          schema = (schemas as any).createRegisterSchema(t)
+          break
+        case 'forgotPasswordSchema':
+          schema = (schemas as any).createForgotPasswordSchema(t)
+          break
+        default:
+          // Fallback to old schema
+          schema = (schemas as any)[schemaName]
+      }
       
       if (!schema) {
         throw new Error(`Schema '${schemaName}' not found`)
@@ -35,7 +56,7 @@ export const useFieldValidation = () => {
       errorRef.value = ''
       
     } catch (error: any) {
-      // Hata - error ref'e ata
+      // Hata mesajını direkt ata (artık çevrilmiş olarak geliyor)
       errorRef.value = error.message
     }
   }

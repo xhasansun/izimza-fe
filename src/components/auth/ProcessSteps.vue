@@ -1,28 +1,28 @@
 <template>
   <div class="process-steps-section">
-    <h3 class="process-title">Nasıl Çalışır?</h3>
+    <h3 class="process-title">{{ $t('howItWorks.title') }}</h3>
     <div class="process-steps">
       <div class="process-step">
         <div class="step-number">1</div>
         <div class="step-content">
-          <h4 class="step-title">İmzalayıcıyı İndirin</h4>
-          <p class="step-description">İmzalayıcı uygulamasını bilgisayarınıza indirip kurun.</p>
+          <h4 class="step-title">{{ $t('howItWorks.step1.title') }}</h4>
+          <p class="step-description">{{ $t('howItWorks.step1.description') }}</p>
         </div>
       </div>
       
       <div class="process-step">
         <div class="step-number">2</div>
         <div class="step-content">
-          <h4 class="step-title">E-İmzanızı Takın</h4>
-          <p class="step-description">İmzalamaya başlamak için e-imzanızı bilgisayarınıza takın.</p>
+          <h4 class="step-title">{{ $t('howItWorks.step2.title') }}</h4>
+          <p class="step-description">{{ $t('howItWorks.step2.description') }}</p>
         </div>
       </div>
       
       <div class="process-step">
         <div class="step-number">3</div>
         <div class="step-content">
-          <h4 class="step-title">İmzalayın</h4>
-          <p class="step-description">İstediğiniz dokümanları İzİmza'da tek tıkla imzalayın.</p>
+          <h4 class="step-title">{{ $t('howItWorks.step3.title') }}</h4>
+          <p class="step-description">{{ $t('howItWorks.step3.description') }}</p>
         </div>
       </div>
     </div>
