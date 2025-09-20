@@ -9,6 +9,9 @@ interface User {
   avatar: string
   role: string
   joinDate: string
+  lastLogin?: string
+  phone?: string
+  company?: string
   stats: {
     totalSignatures: number
     archivedDocuments: number
@@ -49,6 +52,9 @@ export const useAuthStore = defineStore('auth', () => {
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
     role: 'Premium User',
     joinDate: '2024-01-15',
+    lastLogin: '2024-01-20',
+    phone: '+90 555 123 4567',
+    company: 'İzİmza Teknoloji',
     stats: {
       totalSignatures: 156,
       archivedDocuments: 89,

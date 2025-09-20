@@ -21,7 +21,7 @@ export const useFieldValidation = () => {
   ) => {
     try {
       // Dynamic schema import
-      const schemas = await import('@/schemas/auth/loginSchema')
+      const schemas = await import('@/schemas/auth/auth')
       const schema = (schemas as any)[schemaName]
       
       if (!schema) {

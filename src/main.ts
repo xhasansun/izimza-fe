@@ -24,6 +24,8 @@ import Checkbox from 'primevue/checkbox'
 import ProgressSpinner from 'primevue/progressspinner'
 import Dialog from 'primevue/dialog'
 import Dropdown from 'primevue/dropdown'
+import ProgressBar from 'primevue/progressbar'
+import Tooltip from 'primevue/tooltip'
 
 // PrimeIcons
 import 'primeicons/primeicons.css'
@@ -61,5 +63,9 @@ app.component('Checkbox', Checkbox)
 app.component('ProgressSpinner', ProgressSpinner)
 app.component('Dialog', Dialog)
 app.component('Dropdown', Dropdown)
+app.component('ProgressBar', ProgressBar)
+
+// Directives
+app.directive('tooltip', Tooltip)
 
 app.mount('#app')

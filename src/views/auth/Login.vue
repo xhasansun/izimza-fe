@@ -267,11 +267,11 @@ const handleLogin = async () => {
         detail: 'Şifre sıfırlama linki e-posta adresinize gönderildi.',
         life: 5000
       })
-    } else {
+    } else if (authStore.loginMode === 'esignature') {
       toast.add({
         severity: 'info',
         summary: 'Bilgi',
-        detail: `${authStore.loginMode === 'mobile' ? 'Mobil İmza' : 'E-İmza'} ile giriş özelliği yakında aktif olacak`,
+        detail: 'E-İmza ile giriş özelliği yakında aktif olacak',
         life: 3000
       })
     }

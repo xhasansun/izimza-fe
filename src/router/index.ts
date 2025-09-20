@@ -17,7 +17,31 @@ const router = createRouter({
     {
       path: '/dashboard',
       name: 'Dashboard',
-      component: () => import('@/views/Dashboard.vue'),
+      component: () => import('@/views/dashboard/Dashboard.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/sign',
+      name: 'Sign',
+      component: () => import('@/views/dashboard/Sign.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/timestamp',
+      name: 'Timestamp',
+      component: () => import('@/views/dashboard/Timestamp.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/archive',
+      name: 'Archive',
+      component: () => import('@/views/dashboard/Archive.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/profile',
+      name: 'Profile',
+      component: () => import('@/views/dashboard/Profile.vue'),
       meta: { requiresAuth: true }
     }
   ],

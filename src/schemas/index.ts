@@ -1,2 +1,2 @@
 // Auth schemas
-export * from './auth/loginSchema'
+export * from './auth/auth'

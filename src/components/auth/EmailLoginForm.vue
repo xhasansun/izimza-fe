@@ -74,22 +74,6 @@ const { validateField } = useFieldValidation()
 const validateEmail = () => validateField('emailLoginSchema', 'email', email.value, emailError)
 const validatePassword = () => validateField('emailLoginSchema', 'password', password.value, passwordError)
 
-// Tüm formu validate et (submit sırasında kullanılacak)
-const validateForm = async () => {
-  try {
-    const { emailLoginSchema } = await import('@/schemas/auth/loginSchema')
-    
-    await emailLoginSchema.validate({
-      email: email.value,
-      password: password.value,
-      rememberMe: rememberMe.value
-    }, { abortEarly: false })
-    
-    return true
-  } catch (error: any) {
-    return false
-  }
-}
 
 // Form validity check - Yup schema ile
 const isFormValid = computed(() => {

@@ -37,6 +37,7 @@
 
 <script setup lang="ts">
 import { computed, watch, ref } from 'vue'
+import { useFieldValidation } from '@/composables/useFieldValidation'
 import InputText from 'primevue/inputtext'
 import Dropdown from 'primevue/dropdown'
 
@@ -58,44 +59,13 @@ const phoneNumber = ref('')
 const operatorError = ref('')
 const phoneError = ref('')
 
-// Generic validation helper
-const validateField = async (fieldName: 'selectedOperator' | 'phoneNumber', value: string) => {
-  try {
-    const { mobileLoginSchema } = await import('@/schemas/auth/loginSchema')
-    
-    // Dinamik field validation
-    await mobileLoginSchema.fields[fieldName].validate(value)
-    
-    // Başarılı - hatayı temizle
-    if (fieldName === 'selectedOperator') operatorError.value = ''
-    if (fieldName === 'phoneNumber') phoneError.value = ''
-    
-  } catch (error: any) {
-    // Hata - ilgili error ref'e ata
-    if (fieldName === 'selectedOperator') operatorError.value = error.message
-    if (fieldName === 'phoneNumber') phoneError.value = error.message
-  }
-}
+// Use field validation composable
+const { validateField } = useFieldValidation()
 
-// Wrapper fonksiyonlar - tek satır
-const validateOperator = () => validateField('selectedOperator', selectedOperator.value)
-const validatePhoneNumber = () => validateField('phoneNumber', phoneNumber.value)
+// Validation functions using Yup schema
+const validateOperator = () => validateField('mobileLoginSchema', 'selectedOperator', selectedOperator.value, operatorError)
+const validatePhoneNumber = () => validateField('mobileLoginSchema', 'phoneNumber', phoneNumber.value, phoneError)
 
-// Tüm formu validate et (submit sırasında kullanılacak)
-const validateForm = async () => {
-  try {
-    const { mobileLoginSchema } = await import('@/schemas/auth/loginSchema')
-    
-    await mobileLoginSchema.validate({
-      selectedOperator: selectedOperator.value,
-      phoneNumber: phoneNumber.value
-    }, { abortEarly: false })
-    
-    return true
-  } catch (error: any) {
-    return false
-  }
-}
 
 // Form validity check - Yup schema ile
 const isFormValid = computed(() => {

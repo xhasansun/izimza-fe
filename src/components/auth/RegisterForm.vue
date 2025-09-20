@@ -98,6 +98,7 @@
 
 <script setup lang="ts">
 import { computed, watch, ref } from 'vue'
+import { useFieldValidation } from '@/composables/useFieldValidation'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Checkbox from 'primevue/checkbox'
@@ -107,7 +108,7 @@ const emit = defineEmits<{
   'form-valid': [valid: boolean]
 }>()
 
-// Simple reactive form data
+// Form data
 const firstName = ref('')
 const lastName = ref('')
 const registerEmail = ref('')
@@ -115,7 +116,7 @@ const registerPassword = ref('')
 const confirmPassword = ref('')
 const acceptTerms = ref(false)
 
-// Simple validation
+// Error refs
 const firstNameError = ref('')
 const lastNameError = ref('')
 const registerEmailError = ref('')
@@ -123,85 +124,73 @@ const registerPasswordError = ref('')
 const confirmPasswordError = ref('')
 const termsError = ref('')
 
-// Validation functions
-const validateFirstName = () => {
-  if (!firstName.value.trim()) {
-    firstNameError.value = 'Ad gerekli'
-  } else if (firstName.value.trim().length < 2) {
-    firstNameError.value = 'Ad en az 2 karakter olmalı'
-  } else {
-    firstNameError.value = ''
+// Use field validation composable
+const { validateField } = useFieldValidation()
+
+// Validation functions using Yup schema
+const validateFirstName = async () => {
+  await validateField('registerSchema', 'firstName', firstName.value, firstNameError)
+}
+
+const validateLastName = async () => {
+  await validateField('registerSchema', 'lastName', lastName.value, lastNameError)
+}
+
+const validateEmail = async () => {
+  await validateField('registerSchema', 'registerEmail', registerEmail.value, registerEmailError)
+}
+
+const validatePassword = async () => {
+  await validateField('registerSchema', 'registerPassword', registerPassword.value, registerPasswordError)
+  // Re-validate confirm password if it has a value
+  if (confirmPassword.value) {
+    await validateConfirmPassword()
   }
 }
 
-const validateLastName = () => {
-  if (!lastName.value.trim()) {
-    lastNameError.value = 'Soyad gerekli'
-  } else if (lastName.value.trim().length < 2) {
-    lastNameError.value = 'Soyad en az 2 karakter olmalı'
-  } else {
-    lastNameError.value = ''
-  }
-}
-
-const validateEmail = () => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!registerEmail.value) {
-    registerEmailError.value = 'E-posta adresi gerekli'
-  } else if (!emailRegex.test(registerEmail.value)) {
-    registerEmailError.value = 'Geçerli bir e-posta adresi girin'
-  } else {
-    registerEmailError.value = ''
-  }
-}
-
-const validatePassword = () => {
-  if (!registerPassword.value) {
-    registerPasswordError.value = 'Şifre gerekli'
-  } else if (registerPassword.value.length < 6) {
-    registerPasswordError.value = 'Şifre en az 6 karakter olmalı'
-  } else {
-    registerPasswordError.value = ''
-  }
-  // Şifre değiştiğinde confirm password'u da kontrol et
-  validateConfirmPassword()
-}
-
-const validateConfirmPassword = () => {
-  if (!confirmPassword.value) {
-    confirmPasswordError.value = 'Şifre doğrulama gerekli'
-  } else if (confirmPassword.value !== registerPassword.value) {
-    confirmPasswordError.value = 'Şifreler eşleşmiyor'
-  } else {
+const validateConfirmPassword = async () => {
+  try {
+    const schemas = await import('@/schemas/auth/auth')
+    const schema = schemas.registerSchema
+    
+    // Create a temporary object with both password fields for validation
+    const tempData = {
+      registerPassword: registerPassword.value,
+      confirmPassword: confirmPassword.value
+    }
+    
+    // Validate the confirmPassword field with the context of registerPassword
+    await schema.validateAt('confirmPassword', tempData)
     confirmPasswordError.value = ''
+  } catch (error: any) {
+    confirmPasswordError.value = error.message
   }
 }
 
-const validateTerms = () => {
-  if (!acceptTerms.value) {
-    termsError.value = 'Kullanım şartlarını kabul etmelisiniz'
-  } else {
-    termsError.value = ''
-  }
+const validateTerms = async () => {
+  await validateField('registerSchema', 'acceptTerms', acceptTerms.value, termsError)
 }
 
-// Form validity check
+// Form validity check - Yup schema ile
 const isFormValid = computed(() => {
-  return firstName.value.trim().length > 0 &&
-         lastName.value.trim().length > 0 &&
-         registerEmail.value.length > 0 &&
-         registerPassword.value.length > 0 &&
-         confirmPassword.value.length > 0 &&
-         acceptTerms.value &&
-         !firstNameError.value &&
-         !lastNameError.value &&
-         !registerEmailError.value &&
-         !registerPasswordError.value &&
-         !confirmPasswordError.value &&
-         !termsError.value
+  // Basit kontroller - boş alan kontrolü
+  if (!firstName.value.trim() || !lastName.value.trim() || 
+      !registerEmail.value.trim() || !registerPassword.value || 
+      !confirmPassword.value || !acceptTerms.value) {
+    return false
+  }
+  
+  // Hata mesajı varsa form invalid
+  if (firstNameError.value || lastNameError.value || 
+      registerEmailError.value || registerPasswordError.value || 
+      confirmPasswordError.value || termsError.value) {
+    return false
+  }
+  
+  return true
 })
 
-// Watch form validity and emit to parent
+// Watch for form validity changes
 watch(isFormValid, (valid) => {
   emit('form-valid', valid)
 }, { immediate: true })

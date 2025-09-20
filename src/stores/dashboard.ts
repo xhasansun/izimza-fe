@@ -40,7 +40,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     totalSignatures: 156,
     archivedDocuments: 89,
     remainingCredits: 450,
-    storageUsed: 2.4,
+    storageUsed: 2,
     storageLimit: 10,
     monthlyGrowth: {
       signatures: 23,
@@ -81,6 +81,134 @@ export const useDashboardStore = defineStore('dashboard', () => {
       size: '3.1 MB',
       date: '2024-01-15',
       status: 'signed'
+    },
+    {
+      id: 5,
+      name: 'Gizlilik_Sözleşmesi.pdf',
+      type: 'PDF',
+      size: '1.8 MB',
+      date: '2024-01-14',
+      status: 'signed'
+    },
+    {
+      id: 6,
+      name: 'Bordro_Ocak2024.xlsx',
+      type: 'XLSX',
+      size: '245 KB',
+      date: '2024-01-13',
+      status: 'pending'
+    },
+    {
+      id: 7,
+      name: 'Teknik_Şartname.docx',
+      type: 'DOCX',
+      size: '4.2 MB',
+      date: '2024-01-12',
+      status: 'archived'
+    },
+    {
+      id: 8,
+      name: 'Mali_Rapor_2023.pdf',
+      type: 'PDF',
+      size: '5.1 MB',
+      date: '2024-01-11',
+      status: 'signed'
+    },
+    {
+      id: 9,
+      name: 'İnsan_Kaynakları_Politikası.doc',
+      type: 'DOC',
+      size: '890 KB',
+      date: '2024-01-10',
+      status: 'pending'
+    },
+    {
+      id: 10,
+      name: 'Satış_Raporu_Q4.xlsx',
+      type: 'XLSX',
+      size: '1.5 MB',
+      date: '2024-01-09',
+      status: 'signed'
+    },
+    {
+      id: 11,
+      name: 'Müşteri_Sözleşmesi_ABC.pdf',
+      type: 'PDF',
+      size: '2.8 MB',
+      date: '2024-01-08',
+      status: 'archived'
+    },
+    {
+      id: 12,
+      name: 'Bütçe_Planı_2024.xlsx',
+      type: 'XLSX',
+      size: '678 KB',
+      date: '2024-01-07',
+      status: 'pending'
+    },
+    {
+      id: 13,
+      name: 'Kalite_Belgesi.pdf',
+      type: 'PDF',
+      size: '1.1 MB',
+      date: '2024-01-06',
+      status: 'signed'
+    },
+    {
+      id: 14,
+      name: 'Eğitim_Programı.docx',
+      type: 'DOCX',
+      size: '2.3 MB',
+      date: '2024-01-05',
+      status: 'archived'
+    },
+    {
+      id: 15,
+      name: 'Tedarikçi_Anlaşması.pdf',
+      type: 'PDF',
+      size: '3.7 MB',
+      date: '2024-01-04',
+      status: 'signed'
+    },
+    {
+      id: 16,
+      name: 'Performans_Değerlendirme.xlsx',
+      type: 'XLSX',
+      size: '432 KB',
+      date: '2024-01-03',
+      status: 'pending'
+    },
+    {
+      id: 17,
+      name: 'Güvenlik_Protokolü.doc',
+      type: 'DOC',
+      size: '1.9 MB',
+      date: '2024-01-02',
+      status: 'archived'
+    },
+    {
+      id: 18,
+      name: 'Yıllık_Faaliyet_Raporu.pdf',
+      type: 'PDF',
+      size: '8.2 MB',
+      date: '2024-01-01',
+      status: 'signed'
+    },
+    {
+      id: 19,
+      name: 'Pazarlama_Stratejisi.docx',
+      type: 'DOCX',
+      size: '3.4 MB',
+      date: '2023-12-31',
+      status: 'pending'
+    },
+    {
+      id: 20,
+      name: 'Envanter_Listesi.xlsx',
+      type: 'XLSX',
+      size: '567 KB',
+      date: '2023-12-30',
+      status: 'archived'
     }
   ])
 

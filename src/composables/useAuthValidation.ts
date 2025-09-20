@@ -1,11 +1,6 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/yup'
-import { 
-  emailLoginSchema, 
-  mobileLoginSchema, 
-  registerSchema, 
-  forgotPasswordSchema 
-} from '@/schemas/auth/loginSchema'
+import { emailLoginSchema, mobileLoginSchema, registerSchema, forgotPasswordSchema } from '@/schemas/auth/auth'
 import type { LoginMode } from '@/stores/auth'
 
 export const useAuthValidation = (mode: LoginMode) => {

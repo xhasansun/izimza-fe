@@ -20,6 +20,7 @@
 
 <script setup lang="ts">
 import { computed, watch, ref } from 'vue'
+import { useFieldValidation } from '@/composables/useFieldValidation'
 import InputText from 'primevue/inputtext'
 
 // Emits
@@ -27,26 +28,21 @@ const emit = defineEmits<{
   'form-valid': [valid: boolean]
 }>()
 
-// Simple reactive form data
+// Form data
 const forgotEmail = ref('')
 
-// Simple validation
+// Validation error
 const forgotEmailError = ref('')
 
-const validateEmail = () => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!forgotEmail.value) {
-    forgotEmailError.value = 'E-posta adresi gerekli'
-  } else if (!emailRegex.test(forgotEmail.value)) {
-    forgotEmailError.value = 'Geçerli bir e-posta adresi girin'
-  } else {
-    forgotEmailError.value = ''
-  }
-}
+// Use field validation composable
+const { validateField } = useFieldValidation()
+
+// Validation function using Yup schema
+const validateEmail = () => validateField('forgotPasswordSchema', 'forgotEmail', forgotEmail.value, forgotEmailError)
 
 // Form validity check
 const isFormValid = computed(() => {
-  return forgotEmail.value.length > 0 && !forgotEmailError.value
+  return Boolean(forgotEmail.value.trim()) && forgotEmailError.value === ''
 })
 
 // Watch form validity and emit to parent
