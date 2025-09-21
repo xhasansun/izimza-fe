@@ -91,6 +91,7 @@ const getDocIcon = (type: string) => {
   font-weight: 600;
   color: #1f2937;
   margin: 0;
+  line-height: 1.3;
 }
 
 .view-all-btn {
@@ -193,9 +194,24 @@ const getDocIcon = (type: string) => {
 /* Responsive */
 @media (max-width: 768px) {
   .section-header {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 1rem;
+  }
+  
+  .section-header h2 {
+    font-size: 1.1rem;
+    flex: 1;
+    max-width: 60%;
+    line-height: 1.2;
+  }
+  
+  .view-all-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    flex-shrink: 0;
+    align-self: flex-start;
   }
   
   .document-item {
@@ -206,6 +222,18 @@ const getDocIcon = (type: string) => {
   
   .doc-status {
     align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-header h2 {
+    font-size: 1rem;
+    max-width: 55%;
+  }
+  
+  .view-all-btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
   }
 }
 </style>

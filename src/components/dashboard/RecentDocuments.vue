@@ -346,9 +346,19 @@ const showDocumentMenu = (document: any) => {
 /* Responsive */
 @media (max-width: 768px) {
   .section-header {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
     gap: 0.5rem;
+  }
+  
+  .section-header h2 {
+    font-size: 1.1rem;
+  }
+  
+  .view-all-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
   }
   
   .document-item {

@@ -169,7 +169,7 @@ watch(isFormValid, (valid) => {
   padding: 0.75rem 1rem;
   border: 1px solid #d1d5db !important;
   border-radius: 10px;
-  font-size: 0.875rem;
+  font-size: 1rem;
   transition: all 0.2s ease;
   background: rgba(243, 244, 246, 0.8) !important;
   backdrop-filter: blur(10px);
